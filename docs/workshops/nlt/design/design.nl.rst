@@ -13,6 +13,7 @@ De robot zit dus niet vast op een bepaalde plek, maar kan bewegen naar de plek w
 Hoe robots zich voortbewegen
 --------------------------------
 
+.. Geeft een error omdat er geen sidebar is aan de rechterkant, negeren.s
 .. admonition:: info
    :class: margin
 
@@ -61,12 +62,13 @@ Om een bocht te maken laat je de ene rupsband expres sneller draaien dan de ande
 Je kan met rupsbanden niet een bocht maken zonder dat een stuk van de rupsband slipt. Het voordeel is echter dat 
 rupsbanden veel meer grip hebben, waardoor ze zwaardere ladingen aan kunnen. 
 
-.. figure:: https://flyingmag1.b-cdn.net/wp-content/uploads/sites/2/2024/12/travel-drones.jpg?resize=220,150&width=220&height=150
+.. figure:: _media/Quadcopter.png
     :alt: Drone
     :width: 300
     :align: right
 
-    **Figuur 3: Een drone** (COPYRIGHT?)
+    **Figuur 3: Een drone** 
+    https://commons.wikimedia.org/wiki/File:2015_Dron_DJI_Phantom_3_Advanced.JPG
 
 Een robot hoeft echter niet per se op de grond te blijven. Je hebt ook robots die de lucht in of onder water kunnen gaan. 
 Om de lucht in te gaan wordt vaak een drone gebruikt. Een drone verplaatst zich door middel van een aantal propellers die samen de drone kunnen laten 
@@ -115,12 +117,13 @@ De staaf kan omhoog en omlaag bewegen om het object op te tillen. De onderarm, b
 4 vrijheidsgraden. De 2 grote voordelen van een SCARA zijn de snelheid waarmee het beweegt en de stijfheid die het heeft tegen krachten die omhoog en omlaag duwen tegen de grijper. Dit maakt 
 een SCARA erg geschikt voor het in elkaar zetten van onderdelen.
 
-.. figure:: https://www.promation.be/storage/images/web/20221020-153409-1673348274.jpg
+.. figure:: _media/DeltaRobot.png
     :alt: delta robot
     :width: 300
     :align: right
 
     **Figuur 4: Een deltarobot** (COPYRIGHT?)
+    https://commons.wikimedia.org/wiki/File:Robot_delta_FlexPicker_d%27ABB.png
 
 Een deltarobot is ook een *pick and place* robot, maar dan met 3 armen. De 3 armen worden bewogen door 3 motoren die bovenop zitten. Elke motor beweegt alleen maar een arm een 
 stukje omhoog of omlaag. Dit is genoeg om de grijper heen en weer te laten bewegen. Door alle 3 de armen tegelijk omhoog of omlaag te doen kan een object opgetild worden. 
@@ -130,12 +133,13 @@ Een deltarobot wordt vaak gebruikt om kleine dingen in een verpakking te stoppen
 
 TODO: HIER MOET NOG MEER BIJ, MISSCHIEN EEN STEWART PLATFORM OF MENSACHTIGE ARMEN?
 
-.. figure:: https://fbi.cults3d.com/uploaders/14176999/illustration-file/028fa537-e3a6-4b67-ad8c-e51c8f4112b7/GIF-Adaptive-Gripper.gif
-    :alt: compliant gripper finger
+.. figure:: _media/CompliantGripper.png
+    :alt: compliant gripper
     :width: 300
     :align: right
 
     **Figuur 5: Een flexibele grijper** (COPYRIGHT?)
+    https://fbi.cults3d.com/uploaders/14176999/illustration-file/028fa537-e3a6-4b67-ad8c-e51c8f4112b7/GIF-Adaptive-Gripper.gif
 
 Al deze armen grijpen op een bepaalde manier objecten vast. Dit doen ze met een *end-effector* (een soort hand). Je hebt allerlei soorten *end-effectors*. 
 Een simpele versie is een grijper die twee "vingers" naar elkaar toe kan bewegen om iets te grijpen. Een populaire variant hierop is een grijper met 

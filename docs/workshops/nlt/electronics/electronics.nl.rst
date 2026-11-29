@@ -82,7 +82,8 @@ In het blok hieronder kan je zelf een binair getal maken door op de bits te klik
 TODO : Bit flipper SVG neerzetten
 
 |
-| 
+|
+
 OPDRACHT: Maak de getallen 1 tot en met 15 in het blok hierboven.
 
 
@@ -102,13 +103,13 @@ Wanneer je bijvoorbeeld de getallen 17 en 29 wil optellen (in base 10) kan je ee
     17 + 29 optellen in base 10 TODO SVG ERIN ZETTEN
 
 Zoals hierboven gezegd, kan optellen bij binaire getallen met exact dezelfde stappen gedaan worden. Kijk maar naar de stappen in het blok hieronder:
-.. figure:: _media/BinairOptellen.jpg    
+
+.. figure:: _media/BinairOptellen.jpg
     :alt: 5+3
     :width: 300
     :align: right
 
     5 + 3 optellen in base 2 TODO SVG ERIN ZETTEN
-
 
 OPDRACHT 2
 
