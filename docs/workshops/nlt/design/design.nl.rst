@@ -10,6 +10,23 @@ In dit hoofdstuk gaan we het hebben over ontwerpen. Om je een idee te geven waar
 De robot zit dus niet vast op een bepaalde plek, maar kan bewegen naar de plek waar hij nodig is. Vervolgens kan de robot daar een actie uit gaan voeren.
 
 
+
+
+.. diagram:: BitCounter
+
+.. diagram:: BitFlipper
+
+.. diagram:: BitAddition
+
+.. diagram:: BitAdditionSteps
+
+.. diagram:: BitAdditionSteps10bitCopy
+
+
+
+
+
+
 Hoe robots zich voortbewegen
 --------------------------------
 
