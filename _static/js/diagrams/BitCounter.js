@@ -117,7 +117,7 @@ function Line(row, display, color)
 function Write(inhoud, row, naam, display, base)
 {
   let group = draw.group();
-  const boxState = {"doWritePowers" : base!=null, "color" : "blue", "newSquareWidth" : squareWidth};
+  const boxState = {"doWritePowers" : false, "color" : "blue", "newSquareWidth" : squareWidth};
 
   // for (let i = 0; i < inhoud.length; i++) 
   // {
@@ -130,7 +130,7 @@ function Write(inhoud, row, naam, display, base)
   AddConnector(boxes, 4, true, false, boxState);
 
   if (base != null){
-    WriteNumber(boxes, Number(inhoud), base, inhoud.length,boxState);
+    WriteNumber(boxes, Number(inhoud), base, 4,boxState);
 
   } else {
     WriteText(boxes, inhoud,boxState);
@@ -145,7 +145,7 @@ function Write(inhoud, row, naam, display, base)
   text.font({ fill: darkBlue, family: 'monospace', weight: 700, size: fontSize});
 
 
-  text.move(borderWidth/2 * 2 + inhoud.length * (borderWidth + squareWidth), borderWidth/2 + squareWidth/2 +  row * (borderWidth*3  + squareWidth));
+  text.move(borderWidth/2 * 2 + 4 * (borderWidth + squareWidth), borderWidth/2 + squareWidth/2 +  row * (borderWidth*3  + squareWidth));
   text.cy( borderWidth/2 + squareWidth/2 +  row * (borderWidth*3  + squareWidth));
   text.attr({ 'user-select': 'none' });
   group.add(text);
@@ -172,8 +172,8 @@ function Backdrop(row, column, display){
 
 function UpdateDisplay(display)
 {
-  let num10 = String(number).padStart(4, ' ');
-  let num2 = number.toString(2).padStart(4, ' ')
+  //let num10 = String(number).padStart(4, ' ');
+  //let num2 = number.toString(2).padStart(4, ' ');
   let romanNumeral = GetRomanNumeral(number).padStart(4, ' ');
   display.clear();
 
@@ -182,8 +182,8 @@ function UpdateDisplay(display)
   display.add(Background(1,lightBlue));
   display.add(Background(2,blue));
 
-  display.add(Write(num10,0, "BASE 10", display, 10));
-  display.add(Write(num2,1, "BASE  2", display, 2));
+  display.add(Write(number,0, "BASE 10", display, 10));
+  display.add(Write(number,1, "BASE  2", display, 2));
   display.add(Write(romanNumeral,2, "ROMEINS", display,  null));
   display.add(Line(1,display, darkBlue));
   display.add(Line(2,display, darkBlue));

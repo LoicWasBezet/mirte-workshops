@@ -79,7 +79,7 @@ In het blok hieronder kan je zelf een binair getal maken door op de bits te klik
     :class: tip
 
     Probeer de getallen 0 tot en met 15 in het blok hierboven te maken.
-   
+
 .. admonition:: Opdracht 2
     :class: tip
 
@@ -144,13 +144,280 @@ In de komende opdrachten gaan we oefenen met het omschrijven van getallen tussen
 
 
 
-
 Logica
 -----------------------------------------
 
-Je kan nu dus binaire getallen opslaan en optellen. Maar hoe kan je een computer nu zelfstandig laten rekenen met deze getallen? Zouden we zelf door de juiste onderdelen aan elkaar te koppelen zelf een optelmachine kunnen maken? Dat is zeker mogelijk! We gaan kijken naar hoe we dit kunnen doen met behulp van wiskundige machines.
+Je snapt nu hoe je binaire getallen kan optellen en hoe een computer binaire getallen kan opslaan. Maar hoe kan een computer nu zelfstandig de denkstappen maken om twee binaire getallen op te tellen? Daarvoor gebruik je logische poorten (*logic gates*).  Dit zijn componenten die een simpele logische denkstap kunnen uitvoeren. We gaan eerst kijken naar wat een logische poort precies doet, en later kijken hoe we ze kunnen bouwen als elektrische schakeling.
 
-Wiskundige machines zijn onderdelen die een bepaalde wiskundige bewerking uitvoeren. Er is een ingangssignaal dat de machine binnenkomt, en een uitgangssignaal dat de machine teruggeeft. Zo'n signaal kan bijvoorbeeld een bit (1 of 0) zijn. Een optelmachine zou er als volgt uit kunnen zien:
+Logische poorten werken niet direct met getallen, maar met beweringen. Deze beweringen kunnen "waar" of "onwaar" zijn. Een poort krijgt meestal 1 of 2 waardes van beweringen binnen en geeft een waarde terug als antwoord. Zo'n poort kan je bijvoorbeeld vertellen of de bewering "Bewering A is niet waar" klopt. Deze poorten worden vaak gebruikt om denkstappen uit te voeren met binaire cijfers. Dan is 1 gelijk aan "waar" en 0 gelijk aan "onwaar".
+
+|
+
+**De NIET-poort en waarheidstabellen**
+
+De poort die deze bewering ("Bewering A is niet waar") naloopt heet de NIET-poort. Deze poort krijgt een waarde van een bewering "A" binnen ("waar" of "onwaar") en geeft het tegenovergestelde terug. Je noteert het gebruik van een NIET-poort met het Engelse woord voor "niet" als B = NOT A. Je leest het dus als "B is waar als A niet waar is, en andersom".
+
+Om het gedrag van zo'n poort weer te geven, worden waarheidstabellen gebruikt. Dit zijn tabellen die voor elke mogelijke input van de poort de resulterende output laten zien. Deze waardes staan dan samen op een rij (horizontaal). In een waarheidstabel staan op elke rij dus waardes die allemaal tegelijk kunnen voorkomen. Je komt dus nooit een rij tegen waar een bewering genaamd A "waar" is en de bewering "A is niet waar" ook waar is, aangezien deze nooit tegelijk waar kunnen zijn! De waarheidstabel van de NIET-poort is als volgt:
+
+| A is de originele bewering.
+| B is de bewering "A is niet waar".
+
+============= =================
+NIET-poort: B = NOT A
+-------------------------------
+A (in)        B (uit)
+============= =================
+Onwaar        Waar      
+Waar          Onwaar
+============= =================
+
+In het vervolg gaan we binaire cijfers gebruiken in plaats van waar en onwaar in de tabellen. Hier is bijvoorbeeld de NIET-poort in de binaire representatie:
+
+============== ==============
+NIET-poort: B = NOT A
+-----------------------------
+A (in)         B (uit)
+============== ==============
+0              1      
+1              0
+============== ==============
+
+Deze 2 regels lees je dus als volgt:
+
+| Als "A" onwaar is, dan is "B" waar.
+| Als "A" waar is, dan is "B" onwaar.
+
+Stel dat bewering A "Het is buiten donker." is en je vervolgens stelt dat bewering B gelijk is aan "NOT A". Als het buiten donker is, is A "waar" en B dus "onwaar". Als het buiten licht is, is A "onwaar" en B dus "waar". Effectief is B nu dus de bewering "Het is buiten niet donker.". Als je dit soort poorten bij een computer inbouwt, kan het dus zulke simpele denkstappen zelf maken!
+
+
+|
+
+**De EN-poort**
+
+De EN-poort krijgt twee waardes van beweringen gegeven (A en B), en vertelt je dan of de bewering "Beweringen A en B zijn waar." waar is. Die bewering noemen we hier "C". Het geeft dus de waarde "waar" terug als beweringen A en B "waar" zijn, en geeft "onwaar" terug als een of beide van de beweringen A en B gelijk zijn aan "onwaar". Je kan een EN-poort noteren met het Engelse woord voor "en" als C = A AND B.  Je leest het dus als "C is alleen waar als A en B waar zijn". De waarheidstabel van deze poort is als volgt:       
+
+=========== =========== ===========
+EN-poort: C = A AND B                
+-----------------------------------
+A (in)      B (in)      C (uit)      
+=========== =========== ===========
+0           0           0      
+0           1           0      
+1           0           0      
+1           1           1      
+=========== =========== ===========
+
+Deze 4 regels hierboven lees je als volgt:
+
+| Als "A" onwaar is en "B" onwaar is, dan is "C" ook onwaar.
+| Als "A" onwaar is en "B" waar is, dan is "C" onwaar.
+| Als "A" waar is en "B" onwaar is, dan is "C" onwaar.
+| Als "A" waar is en "B" waar is, dan is "C" ook waar.
+
+|
+
+**De OF-poort**
+
+Deze poort vertelt je of de bewering "Bewering A of bewering B is waar." waar is. Deze geeft enkel "waar" terug als ten minste 1 van de 2 gegeven beweringen waar is en dus ook als beide beweringen waar zijn. Je noteert dit met het Engelse woord voor "of" als C = A OR B. Je leest dit dus als "C is waar als A of B of beide waar zijn". Daar hoort de volgende waarheidstabel bij:
+
+=========== =========== ===========
+OF-poort: C = A OR B                  
+-----------------------------------
+A (in)      B (in)      C (uit)   
+=========== =========== ===========
+0           0           0      
+0           1           1      
+1           0           1       
+1           1           1      
+=========== =========== ===========
+
+
+
+.. admonition:: Opdracht 9
+    :class: tip
+
+    Schrijf voor de waarheidstabel van de OF-poort op hoe je elke regel moet lezen, net zoals onder de andere twee tabellen stond.
+
+**Exclusieve-of-poort**
+
+De exclusieve-of-poort (ook wel XOR-poort) lijkt erg op de OF-poort, behalve dat het geen "waar" teruggeeft als beide input beweringen waar zijn. Deze poort vertelt of de bewering "Precies 1 van deze 2 beweringen is waar." klopt.
+Deze geeft dus "waar" terug als enkel de eerste of enkel de tweede waarde "waar" is. Wanneer beide waardes "waar" zijn is het resultaat dus "onwaar". In het Engels wordt in plaats van de term "exclusieve of" de term "xor" gebruikt. Je noteert een XOR-poort als "C = A XOR B". Je leest dit als "C is waar als A of B waar is, maar niet beide".
+
+
+.. admonition:: Opdracht 10
+    :class: tip
+
+    Maak de waarheidstabel van een XOR-poort. Je mag de tabel invullen met eenen en nullen of met "waar" en "onwaar".
+    
+    ============ ============ ============
+    XOR-poort: C = A XOR B      
+    --------------------------------------
+    A (in)       B (in)       C (uit) 
+    ============ ============ ============
+    ?            ?            ?      
+    ?            ?            ?      
+    ?            ?            ?      
+    ?            ?            ?      
+    ============ ============ ============
+
+Op de volgende pagina zullen we kijken naar hoe de xor-poort dan precies gemaakt kan worden van OF, EN en NIET-poorten.
+
+|
+
+**Zelf poorten samenvoegen**
+
+Door poorten aan elkaar te koppelen kunnen we dus steeds complexere denkstappen maken. We gaan nu een combinatie van poorten bedenken dat ons vertelt of de bewering "Ik zou buiten nat worden." klopt. Dit moeten de poorten bedenken aan de hand van twee beweringen: "Het is buiten droog" en "Ik heb een paraplu bij me". We blijven droog als het droog is buiten of als we een paraplu bij ons hebben (of als beide het geval zijn). Als tenminste een van de twee beweringen waar zijn is de bewering "Ik zou buiten droog blijven." dus ook waar. Misschien zie je al welke poort we kunnen gebruiken om deze denkstap uit te voeren: de OF-poort! Kijk maar naar de waarheidstabel:
+
+| A = Het is buiten droog.
+| B = Ik heb een paraplu bij me.
+| C = Ik zou buiten droog blijven.
+
+=============== =============== ===============
+C = A OR B                    
+-----------------------------------------------
+A (in)          B (in)          C (uit) 
+=============== =============== ===============
+1               1               1      
+1               0               1      
+0               1               1      
+0               0               0      
+=============== =============== ===============
+
+Deze combinatie van 4 rijen heeft de OF-poort ook! Let op, de 4 rijen staan hier in een andere volgorde dan bij de tabel van de OF-poort die eerder is gegeven, maar het beschrijft exact hetzelfde gedrag. De volgorde van de rijen in een waarheidstabel maakt niet uit. Het gaat erom dat een bepaalde input dezelfde output geeft in beide tabellen.
+
+We weten nu echter nog niet direct of onze bewering "Ik zou buiten nat worden." klopt. Daarvoor moeten we de bewering die uit onze OF-poort komt ook nog eens door een NIET-poort halen. Immers, de bewering over of je nat wordt is gelijk aan het tegenovergestelde van de bewering dat je droog blijft. In de volgende opdracht ga je de waarheidstabel maken om te ontdekken wanneer deze bewering klopt en wanneer niet.
+
+We noemen de bewering "Ik zou buiten nat worden." bewering D. Om D te kunnen berekenen kunnen we 2 formules gebruiken:
+
+| C = A OR B
+| D = NOT C
+
+We kunnen dit echter ook korter opschrijven in één regel door de formule voor C tussen haakjes te zetten en in de formule voor D te stoppen:
+
+| D = NOT (A OR B)
+
+.. admonition:: Opdracht 11
+    :class: tip
+
+    Maak een waarheidstabel die als input onze twee originele beweringen heeft en als output onze bewering "Ik zou buiten nat worden" heeft. De derde kolom met C is niet per se nodig, maar kan handig zijn als tussenstap voor het invullen van de tabel. Je mag de tabel invullen met eenen en nullen of met "waar" en "onwaar".
+        
+    | A = Het is buiten droog.
+    | B = Ik heb een paraplu bij me.
+    | C = Ik zou buiten droog blijven.
+    | D = Ik zou buiten nat worden.
+
+    =============== =============== =============== ===============
+    D = NOT C = NOT (A OR B)                               
+    ---------------------------------------------------------------
+    A (in)          B (in)          C (tussenstap)  D (uit)        
+    =============== =============== =============== ===============
+    ?               ?               ?               ?              
+    ?               ?               ?               ?              
+    ?               ?               ?               ?              
+    ?               ?               ?               ?              
+    =============== =============== =============== ===============
+
+De uitdrukking uit opdracht 11 "D = NOT (A OR B)" is redelijk lang. Hier is een betere term voor gedefinieerd: de NOR-poort. Deze gedraagt zich precies het zelfde als het resultaat van een OF-poort door een NIET-poort te halen. Door steeds complexere poorten op deze manier te definiëren kunnen we steeds complexere denkstappen uitvoeren zonder dat we steeds elke denkstap hoeven te beschrijven met EN-, OF- en NIET-poorten.
+
+Het aantal rijen dat een waarheidstabel heeft is gelijk aan het aantal combinaties van waardes van de input beweringen die je kan hebben. Als er maar één bewering aan de poort wordt gegeven, zijn er maar 2 mogelijkheden van de input waarde: waar en onwaar. Deze tabel heeft dan dus 2 rijen. 
+Als er 2 beweringen worden gegeven heb je 4 rijen nodig: bewering A waar en bewering B waar, A onwaar en B waar, A waar en B onwaar en ten slotte A onwaar en B onwaar. 
+
+.. admonition:: Opdracht 12
+    :class: tip
+
+    Hoeveel rijen heeft een waarheidstabel als er 3 beweringen als input worden gegeven? En wat als er 4 worden gegeven?
+
+
+.. admonition:: Opdracht 13
+    :class: tip
+
+    Stel je voor dat je een poort hebt die je vertelt of de bewering "Beweringen A en B zijn niet beide waar" klopt. Let goed op op het verschil tussen "niet beide" en "beide niet"!
+
+    Welke formule hoort bij deze bewering? 
+    
+    | A) C = A AND (NOT B)
+    | B) C = (NOT A) AND B
+    | C) C = NOT (A AND B)
+    | D) C = (NOT A) AND (NOT B)
+    | E) C = A AND B
+
+
+.. admonition:: Opdracht 14
+    :class: tip
+
+    Stel je voor dat je een poort hebt die je vertelt of de bewering "Beweringen A en B zijn beide niet waar" klopt. Let wederom goed op op het verschil tussen "niet beide" en "beide niet"!
+
+    Schrijf de formule op voor deze bewering met de Engelse-woorden notatie. Tip: je hebt enkel twee NOT's en een AND hiervoor nodig. 
+
+    C = ...
+
+
+
+.. admonition:: Opdracht 15
+    :class: tip
+
+    **UITDAGEND**
+
+    We gaan een nieuwe poort bedenken. Deze poort geven we 3 beweringen als input, en vertelt je of de bewering "Bewering A of B of beide zijn waar en bewering C is waar." klopt. Deze bewering noemen we "D".
+
+    Schrijf de formule op van bewering D met de Engelse-woorden notatie. Doe dit door eerst een formule te maken voor "Bewering A of B of beide zijn waar." welke je E kan noemen. Vervolgens kan je met E en C een formule maken voor D ("Bewering E en C zijn waar."). Vervolgens kan je E vervangen door zijn formule (in haakjes) zodat je een formule voor D krijgt in een enkele regel.
+
+    | E = ...
+    | D = ... (functie van E en C)
+    | D = ... (functie van A, B en C)
+
+
+
+.. admonition:: Opdracht 16
+    :class: tip
+
+    **UITDAGEND**
+    
+    Maak de waarheidstabel die bij de poort van opdracht 15 hoort. Schrijf hiervoor eerst alle combinaties van waardes voor A, B en C op en bedenk dan wat de waarde van D moet zijn per rij.
+
+    =============== =============== =============== ===============
+    A (in)          B (in)          C (in)          D (uit)
+    =============== =============== =============== ===============
+    ...             ...             ...             ...
+    =============== =============== =============== ===============
+
+|
+
+**Elektrische logicapoorten**
+
+In de context van elektronica komen de waardes van "waar" en "onwaar" overeen met of er spanning (V) op een draad staat. Dit komt overeen met onze definitie dat een bit met waarde 1 of 0 overeenkomt met respectievelijk wel of geen spanning op een draad. We kunnen bijvoorbeeld zeggen dat "waar" overeenkomt met 5V en "onwaar" overeenkomt met 0V. In het echt fluctueert spanning echter altijd een beetje. Daarom is het handiger om te zeggen dat "waar" overeenkomt met een spanning van 2.5 volt of hoger, en "onwaar" overeenkomt met een spanning van lager dan 2,5 volt.  
+
+
+
+
+
+**TODO misschien deze figuur gewoon weghalen? Lelijk en eigenlijk helemaal geen moeilijk concept?**
+
+In de figuur hieronder zie je een signaal die van "waar" (1) naar "onwaar" (0) gaat en weer terug. 
+
+.. Wil deze figuur nog opnieuw designen, vind het moeilijk om het samenhangend te maken.
+
+|
+
+.. diagram:: VoltageToBitConverter
+
+|
+
+
+
+Functieblokken
+---------------------------
+
+Je snapt nu hoe je binaire getallen kan optellen en hoe een computer binaire getallen kan opslaan. Maar hoe kan een computer nu zelfstandig optellen met deze getallen? Zouden we zelf door de juiste onderdelen aan elkaar te koppelen een optelmachine kunnen maken? Dat is zeker mogelijk! Om zo'n machine te ontwerpen ga je echter tientallen onderdeeltjes nodig hebben. Het is een flinke taak om al deze onderdelen te koppelen en te zorgen dat ze allemaal goed samenwerken. Om dit makkelijker te maken kunnen we eerst kleine bouwstenen maken die een bepaalde taak kunnen uitvoeren. Door vervolgens deze bouwstenen op de juiste manier aan elkaar te koppelen kunnen we de optelmachine ontwerpen zonder dat we alle losse onderdelen hoeven te bekijken. 
+
+
+Om het denkwerk makkelijker te maken kijken we niet naar alle losse onderdeeltjes, maar gaan we gebruikmaken van functieblokken.
+
+Functieblok is een brede term voor elke groep onderdelen die een bouwsteen kunnen zijn in een apparaat en een functie uitvoeren. 
+
+Functieblokken zijn onderdelen die een bepaalde wiskundige bewerking uitvoeren. Er is een ingangssignaal dat de machine binnenkomt, en een uitgangssignaal dat de machine teruggeeft. Zo'n signaal kan bijvoorbeeld een bit (1 of 0) zijn. Een optelmachine zou er als volgt uit kunnen zien:
+
+
 
 **TODO deze machine pas in het machinehoiofdstuk doen**
 
@@ -164,110 +431,6 @@ Wiskundige machines zijn onderdelen die een bepaalde wiskundige bewerking uitvoe
 
 Als deze machine met elektronica zou bestaan, zou het ingangssignaal een draadje zijn waar eventueel spanning op staat. Als er spanning op staat, leest de machine het als een '1', anders als een '0'. Het is echter nog maar de vraag hoe je de binnenkant zou moeten maken. Een optelmachine doet namelijk al best een complexe taak. Om dit soort complexe machines te maken gebruik je vaak een aantal kleinere machines die aan elkaar verbonden zijn. Deze gedragen zich als geheel dan zoals een optelmachine. 
 
-Een belangrijke group van die kleinere machines zijn de logische poorten (*logic gates*). Dit zijn machines die 1 simpele logische denkstap kunnen uitvoeren. De meest simpele poorten zijn de en-machine, of-machine en niet-machine. Deze machines krijgen 1 of 2 binaire getallen binnen, en geven een binaire waarde terug die afhankelijk is van de input. Om het gedrag van zo'n poort weer te geven, worden waarheidstabellen gebruikt. Dit zijn tabellen die op elke rij een mogelijk inputsignaal en het bijbehorende outputsignaal hebben staan.
-
-Laten we dit bekijken met een voorbeeld: de niet-machine. Deze machine krijgt 1 waarde binnen (deze noemen we A) en geeft het tegenovergestelde terug (niet A). De waarheidstabel van deze machine is als volgt:
-
-============= =================
-niet-machine
--------------------------------
-A (ingang)    niet A (uitgang)
-============= =================
-0             1       
-1             0     
-============= =================
-
-De reden dat een waarheidstabel zo heet is omdat de 1 en 0 geïnterpreteerd kunnen worden als 'waar' en 'onwaar'. Je kan de tabel ook met deze woorden maken.
-
-============= =================
-niet-machine
--------------------------------
-A (ingang)    niet A (uitgang)
-============= =================
-Onwaar        Waar       
-Waar          Onwaar  
-============= =================
-
-In de waarheidstabel van de niet-machine zie je dat wanneer A "onwaar" is, de output "waar" is, en wanneer A "waar" is, de output "onwaar" is.
-In een waarheidstabel staan op elke rij (horizontaal) waardes die allemaal tegelijk kunnen voorkomen. Je komt dus nooit een rij tegen waar A "waar" is en "niet A" ook waar is!
-
-De tweede machine waar we naar gaan kijken is de en-machine. Deze krijgt twee waardes gegeven (A en B), en de vraag 'Zijn A en B waar' geeft. Het geeft dus de waarde "waar" terug als A en B "waar" zijn, en anders "onwaar". De waarheidstabel van deze machine is als volgt:
-
-=========== =========== ===========
-en-machine                        
------------------------------------
-A           B           A en B    
-=========== =========== ===========
-Onwaar      Onwaar      Onwaar    
-Onwaar      Waar        Onwaar    
-Waar        Onwaar      Onwaar    
-Waar        Waar        Waar      
-=========== =========== ===========
-
-
-Ten slotte kijken we naar de of-machine. Deze machine geeft antwoord op de vraag "Is A of B waar?" Deze geeft "waar" terug als ten minste 1 van de 2 gegeven waardes "waar" is (dus ook als beide waardes waar zijn). Daar hoort de volgende waarheidstabel bij:
-
-=========== =========== ===========
-of-machine                        
------------------------------------
-A           B           A of B    
-=========== =========== ===========
-Onwaar      Onwaar      Onwaar    
-Onwaar      Waar        Waar      
-Waar        Onwaar      Waar      
-Waar        Waar        Waar      
-=========== =========== ===========
-
-We hebben nu de 3 basismachines gezien.
-
-
-Hiermee kunnen we dus een bit (een 1 of een 0) krijgen door een of twee bits aan de machine te leveren. Door deze machines aan elkaar te koppelen kunnen we 
-steeds complexere onderdelen maken. Stel dat je het resultaat van een en-machine ook nog door de niet-machine zou leiden: Je krijgt dan enkel "onwaar" als output wanneer beide inputs 
-"waar" zijn. Het geeft dan dus antwoord op de vraag "Zijn niet beide inputs Waar?". Let op: dit is niet gelijk aan de vraag "Zijn beide inputs niet waar?". Dit kan je nagaan door de waarheidstabel van beide vragen op te stellen. 
-
-=========== =========== =========== ===========
-A           B           Niet beide  Beide niet        
-=========== =========== =========== ===========
-Onwaar      Onwaar      Waar        Waar    
-Onwaar      Waar        Waar        Onwaar      
-Waar        Onwaar      Waar        Onwaar      
-Waar        Waar        Onwaar      Onwaar      
-=========== =========== =========== ===========
-
-Door de outputs van een van deze machines als inputs te gebruiken als input voor een andere van deze machines kunnen we dus complexere machines maken. 
-De meest gebruikte variant hiervan is misschien wel de exclusieve-of-machine.
-Deze geeft "waar" terug als enkel de eerste of enkel de tweede waarde "waar" is. Wanneer beide waardes "waar" zijn is het resultaat dus "onwaar". 
-In het engels wordt in plaats van de term "exclusieve of" de term "xor" gebruikt. De waarheidstabel van deze machine is als volgt:
-
-============ ============ ============
-xor-machine                       
---------------------------------------
-A            B            A xor B   
-============ ============ ============
-Onwaar       Onwaar       Onwaar    
-Onwaar       Waar         Waar      
-Waar         Onwaar       Waar      
-Waar         Waar         Onwaar    
-============ ============ ============
-
-
-In de context van elektronica komen de waardes van "waar" en "onwaar" overeen met of er spanning (V) op een kabeltje staat.
-We kunnen bijvoorbeeld zeggen dat "waar" overeenkomt met 5V en "onwaar" overeenkomt met 0V. Nou is het echter zo dat in de 
-werkelijkheid spanning altijd een beetje fluctueert. Daarom is het handiger om te zeggen dat "waar" overeenkomt met een spanning van 2.5 volt of hoger, en "onwaar" overeenkomt met een spanning van lager dan 2,5 volt.  
-In de figuur hieronder zie je een signaal die van "waar" (1) naar "onwaar" (0) gaat en weer terug. 
-
-.. Wil deze figuur nog opnieuw designen, vind het moeilijk om het samenhangend te maken.
-
-|
-
-.. diagram:: VoltageToBitConverter
-
-|
-|
-
-.. diagram:: BitAddition
-
-|
 
 Wiskundige machines bouwen
 ---------------------------
