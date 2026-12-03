@@ -1,52 +1,35 @@
-:orphan:
-
 Elektronica
 ########################
 
 Inleiding
 -----------------
 
-.. admonition:: info
+.. admonition:: Voorkennis
    :class: margin
 
    Vind je het concept elektriciteit nog vaag? Lees dit dan even door:   :doc:`Elektrische schakelingen, hoe zat het ook alweer? <HoeZatHetOokalweer>`
 
-Om een robot te maken hoef je niet per se een computertje in de robot te stoppen. 
-Door enkel de juiste onderdelen samen te voegen kan je al een robotje maken die rond kan rijden! 
-Je kan bijvoorbeeld twee lichtsensoren op de robot monteren die elektriciteit naar 
-de motoren sturen als ze een lijn zien. Als je dit op de juiste manier aansluit kan het robotje een lijn volgen!
-Dit worden Braitenbergmachines genoemd. Hieronder is zo'n robotje te zien.
+Om een robot te maken hoef je niet per se een slimme chip in de robot te stoppen. Door enkel de juiste onderdelen samen te voegen kan je al een robot maken die rond kan rijden. Kijk bijvoorbeeld naar een Braitenbergvoertuig. Een voorbeeld van zo'n voertuig is hieronder te zien.
 
-.. figure:: https://mirte.org/_nuxt/MIRTE_lite_obstacle_sensor_transparant.Bry8uo3S.png
+.. figure:: _media/BraitenbergMIRTE.png
     :alt: Mirte lite
     :width: 300
     :align: center
 
-    Een MIRTE Lite.
+    Een Braitenbergvoertuig genaamd MIRTE Lite met twee lichtsensoren
 
-De belangrijkste les die je dit hoofdstuk gaat leren is de volgende: elk elektrische apparaat is uiteindelijk gemaakt 
-van veel simpele bouwstenen die op zeer ingenieuze manieren zijn samengevoegd. Zodra je de onderdelen genaamd stroomdraad, weerstandje en transistor 
-kent kan je al een gigantisch deel van een elektronisch onderdeel snappen!
+Bij deze robot zitten twee lichtsensoren op de voorkant die een signaal naar de motoren sturen als ze een zwarte lijn onder zich detecteren. Dit doen ze door een klein infraroodlampje naar beneden te richten en te meten hoeveel licht er vanaf de vloer naar de sensor wordt teruggekaatst. Een zwarte lijn weerkaatst veel minder licht dan een normale vloer. De motoren van de wielen gaan aan de hand van deze signalen aan of uit. Als de lijn bij de linkersensor van de robot zit, zal de linkermotor stoppen met draaien. En andersom, als de lijn bij de rechtersensor zit, zal de rechtermotor stoppen met draaien. Het andere wiel blijft doorrijden tot de lijn weer onder de sensor weg is en midden onder de robot zit. De robot zal hierdoor op de lijn blijven. Als de lijn in het midden zit rijden beide wielen gewoon. Zo kan de robot dus een lijn volgen, en dat zonder computer of programmeercode! 
+ 
+Dit laat zien dat elektrische schakelingen een krachtig middel zijn om allerlei taken te vervullen. In dit hoofdstuk gaan we kijken naar de onderdelen die je nodig hebt om een robot te maken, en hoe deze onderdelen werken. De belangrijkste les die je in dit hoofdstuk leert is de volgende: elk elektrisch apparaat is in de kern gemaakt van veel simpele bouwstenen die op de juiste manier zijn samengevoegd. Zodra je onderdelen zoals een stroomdraad, een schakelaar, een batterij, een weerstandje en een transistor kent kan je al een gigantisch deel van een elektronisch apparaat snappen!
 
-In dit hoofdstuk gaan we kijken naar veel voorkomende onderdelen.
-Voor dit hoofdstuk is het erg handig wat voorkennis te hebben van elektriciteit. Komen de termen spanning (V), stroomsterkte (A), lading, schakelaren en weerstanden je niet helemaal bekend voor? 
-Lees dan vooral het stuk dat hier rechts staat! 
+In de komende paragrafen gaan we kijken naar veelvoorkomende onderdelen. Voor dit hoofdstuk is het erg handig wat voorkennis te hebben van elektriciteit. Komen de termen spanning (V), stroomsterkte (A), lading, schakelaars en weerstanden je niet helemaal bekend voor? Of kan je wel een opfrisser gebruiken? Lees dan vooral deze pagina: :doc:`Elektrische schakelingen, hoe zat het ook alweer? <HoeZatHetOokalweer>`! 
 
 Transistors
 -------------------
 
-Bij natuurkunde heb je geleerd over allerlei elektronische onderdelen, waaronder de schakelaar. Uiteraard is het heel handig 
-om een schakelaar te hebben die de stroom kan afkappen, maar het is niet handig dat dit altijd handmatig moet gebeuren. 
-Gelukkig is er een manier gevonden om de schakelaar te bedienen met een andere stroomdraad! 
-Dit wordt een transistor genoemd. Transistoren staan bekend als een van de beste uitvindingen van de afgelopen 100 jaar. 
-En niet voor niets: het is een van de meest gebruikte onderdelen in talloze apparaten. Jouw smartphone alleen al heeft 
-honderden miljarden transistors (dat is meer dan 100.000.000.000)!
+Bij natuurkunde heb je geleerd over allerlei elektrische onderdelen, waaronder de schakelaar. Uiteraard is het heel handig om een schakelaar te hebben die de stroom kan afkappen. In het voorbeeld van de inleiding met het Braitenbergvoertuig moest de stroom naar de motoren soms uitgeschakeld worden door een signaal van de lichtsensoren. Het is niet handig als een mens dat signaal in de gaten moet houden en handmatig de stroom aan en uit moet schakelen voor de motoren. Gelukkig is er een manier gevonden om de schakelaar te bedienen met een elektrisch signaal! Dit wordt namelijk met een transistor gedaan. Transistors staan bekend als een van de beste uitvindingen van de afgelopen 100 jaar. En niet voor niets: het is een van de meest gebruikte onderdelen in het hedendaagse leven. Jouw smartphone alleen al heeft tientallen miljarden transistors! 
 
-In de figuur hieronder is te zien hoe deze werkt. Er komtvanaf links een draad binnen. Wanneer er een spanning (V) wordt gezet 
-op draad A ontstaat er een verbinding tussen het linker- en rechterdeel en kunnen de elektronen verder stromen. Dit kan dus gebruikt worden om de stroom uit te zetten, 
-maar het kan ook gebruikt worden om het signaal van A te versterken. A mag namelijk heel zwak zijn om de verbinding te laten ontstaan. Als je de linkerdraad aansluit op een sterke spanningsbron 
-kan je een sterk signaal aan de rechterkant laten ontstaan als er een zwak signaal via A binnenkomt. Als A geen signaal binnenbrengt blijft de rechterdraad spanningsloos. 
-Hiermee versterk je dus effectief het signaal van A.
+Een transistor heeft drie aansluitingen. De eerste is het bedieningssignaal. Dit signaal neemt de taak over van de mens bij een schakelaar. Het bepaalt of er stroom mag lopen tussen de twee andere aansluitingen. Deze twee zijn de draad die stroom levert en de uitgangsdraad. In de figuur hieronder is een transistor te zien. Hier komt vanaf boven het bedieningssignaal. Wanneer er een spanning of stroming op deze draad staat komt er een verbinding tussen de stroomdraad en de uitgang (linkerdraad en rechterdraad in de figuur) en kan de stroom gaan lopen. Dit kan dus gebruikt worden om de stroming door deze draad aan of uit te zetten. Dit is dus hoe het Braitenbergvoertuig in de inleiding werkt: de lichtsensoren sturen een signaal naar transistors die dan de stroom naar de motoren aan of uit zetten.
 
 
 .. figure:: _media/Transistor.png
@@ -56,75 +39,108 @@ Hiermee versterk je dus effectief het signaal van A.
 
     Een transistor
 
+Je hebt twee belangrijke types transistors: een bipolaire transistor (BJT) en een veldeffecttransistor (FET). Het verschil tussen deze twee is wat voor bedieningssignaal ze nodig hebben. Een BJT werkt met een stroomsignaal, terwijl een FET werkt met een spanningssignaal. In dit hoofdstuk gaan we vooral werken met FETs. Dit betekent dat als er spanning wordt gezet op de bedieningsdraad, de stroom door de transistor kan gaan lopen. Als er geen spanning op de bedieningsdraad staat, kan er geen stroom door de transistor lopen.
+
+
 
 Binaire getallen
 -------------------------
-Je hebt misschien al eens gehoord dat computers werken met binaire getallen. Dat betekent dat ze elk getal opslaan als een combinatie van eenen en nullen. Door meerdere van deze naast elkaar te zetten kunnen we grote getallen opschrijven! Het lijkt eigenlijk best wel op onze manier van getallen schrijven, behalve dat wij naast de 1 en 0 ook de cijfers van 2 tot en met 9 gebruiken. Dit heet talstelsel 10. Wanneer je enkel de getallen 0 en 1 gebruikt heet het talstelsel 2 (ook wel binaire getallen of base 2). Een binair cijfer wordt een bit genoemd. 8 bits samen worden een byte genoemd. Een bit is dus 1 of 0, en een byte zou bijvoorbeeld 10110100 kunnen zijn. Computers slaan bits op met behulp van transistoren. Zoals in de vorige paragraaf is uitgelegd kan een transistor een stroom doorlaten of juist niet. Wanneer er een stroom door de transistor loopt noemen we dat een 1, en wanneer er geen stroom doorloopt noemen we dat een 0. Door meerdere van deze transistoren naast elkaar te zetten kunnen we dus grote getallen opslaan!
+Je hebt misschien al eens gehoord dat computers werken met binaire getallen (of bits en bytes). Dat betekent dat ze elk getal opslaan als een combinatie van eenen en nullen. Door meerdere van deze cijfers naast elkaar te zetten kunnen we grote getallen opschrijven! Het lijkt eigenlijk best wel op onze gebruikelijke manier van getallen schrijven, behalve dat wij naast de 1 en 0 ook de cijfers van 2 tot en met 9 gebruiken. Dit heet talstelsel 10. Wanneer je enkel de cijfers 0 en 1 gebruikt heet het talstelsel 2 (ook wel binaire getallen of base 2 genoemd). Een binair cijfer wordt een bit genoemd. 8 bits samen worden een byte genoemd. Een bit is dus 1 of 0, en een byte zou bijvoorbeeld 10110100 kunnen zijn.
 
-In het blok hieronder zie je hoe een bepaalde hoeveelheid geschreven kan worden op meerdere manieren. Wij gebruiken dus talstelsel (base) 10, maar je kan ook talstelsel 2 of bijvoorbeeld romeinse cijfers gebruiken! Je hebt dus meerdere manieren om hetzelfde getal te schrijven! Het talstelsel bepaalt alleen maar hoe je een bepaalde hoeveelheid opschrijft, niet hoeveel je van iets hebt.
+Computers slaan bits op met behulp van transistors. Wanneer er een stroom door de transistor kan lopen noemen we dat een 1, en wanneer er geen stroom kan lopen noemen we dat een 0. Meerdere transistoren bij elkaar kunnen een getal bestaande uit meerdere bits opslaan.
 
-.. figure:: _media/TalstelselVergelijking.jpg    
-    :alt: talstelsels
-    :width: 300
-    :align: right
-
-    Manieren om 13 te schrijven TODO SVG erin zetten
-
-In het blok hierboven zie je dat elk getal in de talstelsels een geel bolletje in de linkerbovenhoek heeft. Dit hebben we erbij gezet om het makkelijk te maken om te zien hoeveel elk cijfer waard is. We noemen het meest insignificante cijfer (het meest rechter cijfer) het nulde cijfer, het cijfer links daarvan het eerste cijfer, enzovoort. Bij base 10 is het nulde cijfer 1 waard en elk cijfer daar links van steeds 10 keer meer. Kijk bijvoorbeeld naar 342. Het nulde cijfer voegt :math:`2 \cdot 10^0 = 2 \cdot 1 = 2` aan het totaal toe. Het eerste cijfer (de 4) voegt :math:`4 \cdot 10` toe aan het totaal. Het tweede cijfer voegt :math:`3 \cdot 10 \cdot 10 = 300` toe aan het totaal. 
-
-Bij binaire getallen is het nulde cijfer ook 1 waard. Elk cijfer links daarvan is echter steeds 2 keer zoveel waard in plaats van 10. Kijk bijvoorbeeld naar 1011: het nulde cijfer voegt :math:`1 \cdot 2^0 = 1 \cdot 1 = 1` toe aan het totaal. Het eerste cijfer links daarvan voegt :math:` \cdot 1 \cdot 2^1 = 2` toe aan het totaal. Het tweede cijfer voegt :math:`0 \cdot 2^2 = 0` toe aan het totaal. Het derde cijfer voegt :math:`1 \cdot 2^3 = 8` toe aan het totaal. 1 + 2 + 0 + 8 = 11 dus 11 als binair getal is 1011! 
-
-In het blok hieronder kan je zelf een binair getal maken door op de bits te klikken. Probeer eens om het binaire getal 0101 te maken! Welk hoeveelheid is dat in base 10? Je kan ook proberen om het binaire getal 1111 te maken, dat is het grootste getal dat je met 4 bits kan maken!
+In het blok hieronder zie je hoe een bepaalde hoeveelheid geschreven kan worden op meerdere manieren. Wij gebruiken dus talstelsel (base) 10, maar je kan ook talstelsel 2 of bijvoorbeeld Romeinse cijfers gebruiken. Je hebt dus meerdere manieren om hetzelfde getal te schrijven. Het talstelsel bepaalt alleen maar hoe je een bepaalde hoeveelheid opschrijft, niet hoeveel je van iets hebt.
 
 |
+
+.. diagram:: BitCounter
+
 |
 
-TODO : Bit flipper SVG neerzetten
+In het blok hierboven zie je dat elk cijfer in de talstelsels een geel bolletje in de linkerbovenhoek heeft. Dit hebben we erbij gezet om het makkelijk te maken om te zien hoeveel elk cijfer waard is. De base kan je ook aangeven door het in de rechteronderhoek van een getal te zetten, zoals :math:`43_{10}` en :math:`101_{2}`. Dit hoeft niet met elk getal, maar is soms handig om aan te geven in welk stelsel je werkt. We noemen in het vervolg het minst significante cijfer (het meest rechtse cijfer) het nulde cijfer, het cijfer links daarvan het eerste cijfer, enzovoort. Bij base 10 is het nulde vak 1 waard en elk vak daar links van steeds 10 keer meer. 
+
+Kijk bijvoorbeeld naar :math:`342_{10}`. Het nulde cijfer voegt :math:`2 \cdot 10^0 = 2 \cdot 1 = 2_{10}` aan het totaal toe. Het eerste cijfer (de 4) voegt :math:`4 \cdot 10^1 = 4_{10}` toe aan het totaal. Op dezelfde manier voegt het tweede cijfer :math:`3 \cdot 10^2 = 300_{10}` aan het totaal toe. Merk op dat we het nulde vak het nulde heet omdat de waarde gelijk is aan 10 tot de macht nul. De waarde van het eerste vak komt overeen met tien tot de macht één, enzovoort. In het vervolg schrijven we in de gele bolletjes niet meer de machten, maar schrijven we het getal gewoon uit. Dit leest wat makkelijker. :math:`2^3` wordt dus bijvoorbeeld :math:`8`.
+
+Bij binaire getallen is het nulde cijfer ook 1 waard. Elk cijfer links daarvan is echter steeds 2 keer zoveel waard in plaats van 10. Kijk bijvoorbeeld naar :math:`1101_{2}`: het nulde cijfer voegt :math:`1 \cdot 2^0 = 1 \cdot 1 = 1` toe aan het totaal. Het eerste cijfer links daarvan voegt :math:`1 \cdot 2^1 = 2` toe aan het totaal. Het tweede cijfer voegt :math:`0 \cdot 2^2 = 0` toe aan het totaal. Het derde cijfer voegt :math:`1 \cdot 2^3 = 8` toe aan het totaal. 1 + 2 + 0 + 8 = 11 dus :math:`1101_{2}` in base 10 is 11.
+
+Bij Romeinse getallen heb je geen gele bolletjes, want het is helemaal geen plaatsgebonden stelsel. De positie van een "X" of "I" betekent alleen iets relatief aan de andere cijfertjes in het getal. Een "X" voor een "I" betekent bijvoorbeeld dat je 10 en 1 optelt, terwijl een "X" achter een "I" betekent dat je de 1 van de 10 aftrekt. Romeinse getallen hebben ook geen 0. Dit is immers alleen nodig bij ons om een bepaalde plek leeg te laten, maar bij Romeinse getallen is dat dus helemaal niet nodig. Je hoeft dus niet een stelsel zoals base 10 of 2 te gebruiken, maar het maakt de integratie met elektronica wel een stuk makkelijker. Elke transistor komt simpelweg overeen met 1 bit.
+
+In het blok hieronder kan je zelf een binair getal maken door op de bits te klikken. Probeer eens om het binaire getal :math:`0101_{2}` te maken. Welke hoeveelheid is dat in base 10? Je kan ook proberen om het binaire getal :math:`1111_{2}` te maken, dat is het grootste getal dat je met 4 bits kan krijgen.
 
 |
+
+.. diagram:: BitFlipper
+
 |
 
-OPDRACHT: Maak de getallen 1 tot en met 15 in het blok hierboven.
+**TODO opdrachten per hoofdstuk tellen, deze dus bijv 5.1 tm 5.4 maken ofzo**
+
+.. admonition:: Opdracht 1
+    :class: tip
+
+    Probeer de getallen 0 tot en met 15 in het blok hierboven te maken.
+   
+.. admonition:: Opdracht 2
+    :class: tip
+
+    Schrijf de volgende getallen met de hand uit in base 2: 0, 1, 2, 3, 5, 6, 11 en 16.
 
 
+.. admonition:: Opdracht 3
+    :class: tip
+
+    Waarom is 15 het hoogste getal wat je kan maken met 4 bits? Wat is het hoogste getal dat je zou kunnen schrijven met 5 bits?
+
+.. admonition:: Opdracht 4
+    :class: tip
+
+    Hoeveel bits heb je nodig om het getal :math:`72_{10}` in base 2 op te schrijven?
+   
 
 Binair optellen
 -------------------------
 
-Binaire getallen optellen is niet moeilijker dan getallen vanuit base 10. We gaan kort kijken naar de manier die je in de basisschool geleerd hebt om getallen op te tellen, en passen die dan toe op binaire getallen. Onthoud voor het volgende deel dat het meest rechter cijfer het nulde cijfer genoemd wordt, het cijfer links daarvan het eerste, enzovoort.
+Binaire getallen optellen is niet moeilijker dan getallen in base 10. We gaan kort kijken naar de manier die je op de basisschool geleerd hebt om getallen op te tellen, en passen die dan toe op binaire getallen. Onthoud voor het volgende deel dat het meest rechtse cijfer het nulde cijfer genoemd wordt, het cijfer links daarvan het eerste, enzovoort.
 
-Wanneer je bijvoorbeeld de getallen 17 en 29 wil optellen (in base 10) kan je eerst met de nulde getallen berekenen dat 7 + 9 gelijk is aan 16. Je schrijft de 6 op als nulde cijfer van het antwoord en onthoudt de 1. Om het eerste cijfer uit te rekenen doe je 1 + 2 (van 17 en 29) + 1 (die je onthield) = 4. Je schrijft de 4 op als eerste cijfer en je hebt het antwoord: 46. Dit is uiteraard kinderspel. In het blok hieronder kan je nog een keer kijken hoe de stappen eruit zien voor bijvoorbeeld 517 + 845.
+Wanneer je bijvoorbeeld de getallen :math:`17_{10}` en :math:`29_{10}` wil optellen (in base 10) kan je eerst met de nulde getallen berekenen dat :math:`7 + 9` gelijk is aan 16. Je schrijft de 6 op als nulde cijfer van het antwoord en onthoudt de 1. Om het eerste cijfer uit te rekenen doe je :math:`1 + 2 \text{(van 17 en 29)} + 1 \text{(die je onthield)} = 4`. Je schrijft de 4 op als eerste cijfer en je hebt het antwoord: 46. Dit herken je waarschijnlijk wel. In het blok hieronder kan je nog een keer kijken hoe de stappen eruit zien voor bijvoorbeeld :math:`517_{10} + 845_{10}`. Hierbij zijn de getallen geschreven in de groene en rode rijen en word een 1 die moet worden onthouden in de grijze rij gezet.
 
-.. figure:: _media/Base10Optellen.jpg    
-    :alt: 17+29
-    :width: 300
-    :align: right
 
-    17 + 29 optellen in base 10 TODO SVG ERIN ZETTEN
+|
 
-Zoals hierboven gezegd, kan optellen bij binaire getallen met exact dezelfde stappen gedaan worden. Kijk maar naar de stappen in het blok hieronder:
+.. diagram:: BitAdditionStepsBase10Copy
 
-.. figure:: _media/BinairOptellen.jpg
-    :alt: 5+3
-    :width: 300
-    :align: right
+|
 
-    5 + 3 optellen in base 2 TODO SVG ERIN ZETTEN
+Zoals hierboven gezegd, kan optellen bij binaire getallen met exact dezelfde stappen gedaan worden. Kijk bevoorbeeld naar :math:`2_{10}` + :math:`3_{10}` in base 2. De getallen schrijf je respectievelijk als :math:`10_{2}` en :math:`11_{2}` in base 2.  Eerst tellen we de nulde cijfers op: :math:`0 + 1 = 1_{2}`. We schrijven de 1 op als nulde cijfer van het antwoord. Vervolgens tellen we de eerste cijfers op: :math:`1 + 1 = 10_{2}`. We schrijven de 0 op als eerste cijfer van het antwoord en onthouden de 1. Omdat er geen tweede cijfers zijn, schrijven we de 1 die we onthouden hebben op als tweede cijfer van het antwoord. Het antwoord is dus :math:`101_{2}`, wat gelijk is aan :math:`5_{10}`. In het blok hieronder kan je nog een keer kijken hoe de stappen eruit zien voor bijvoorbeeld :math:`110_{2} + 111_{2}`.
 
-OPDRACHT 2
+|
 
-In deze opdracht gaan we oefenen met het omschrijven van getallen tussen base 2 en base 10, en het optellen van binaire getallen.
+.. diagram:: BitAdditionSteps
 
-a) Schrijf de volgende getallen op in base 2: 0, 1, 2, 3, 5, 6, 11, 16.
+|
 
-b) Reken de som van 10 en 111 (base 2) uit in base 2. Volg voor deze vraag dezelfde stappen als in het blok hierboven.
 
-c) Zet de getallen 10 en 111 (base 2) om naar base 10.
+In de komende opdrachten gaan we oefenen met het omschrijven van getallen tussen base 2 en base 10, en het optellen van binaire getallen.
 
-d) Tel deze getallen bij elkaar op in base 10 en zet het antwoord weer om naar base 2. Is het antwoord hetzelfde als bij vraag b?
+.. admonition:: Opdracht 5
+    :class: tip
 
-d) Reken de som van 1011 en 1001 (base 2) uit in base 2 en zet het om antwoord om naar base 10.
+    Reken de som van :math:`10_{2}` en :math:`111_{2}` uit in base 2. Volg voor deze vraag dezelfde stappen als in het blok hierboven.
+   
+.. admonition:: Opdracht 6
+    :class: tip
 
+    Zet de getallen :math:`10_{2}` en :math:`111_{2}` om naar base 10.
+
+.. admonition:: Opdracht 7
+    :class: tip
+
+    Tel de getallen van je antwoord bij opdracht 6 bij elkaar op en zet het antwoord weer om naar base 2. Is het antwoord hetzelfde als bij opdracht 5?
+
+.. admonition:: Opdracht 8
+    :class: tip
+
+    Reken de som van :math:`1011_{2}` en :math:`1001_{2}` uit in base 2 en zet het om antwoord om naar base 10.
 
 
 
@@ -136,12 +152,15 @@ Je kan nu dus binaire getallen opslaan en optellen. Maar hoe kan je een computer
 
 Wiskundige machines zijn onderdelen die een bepaalde wiskundige bewerking uitvoeren. Er is een ingangssignaal dat de machine binnenkomt, en een uitgangssignaal dat de machine teruggeeft. Zo'n signaal kan bijvoorbeeld een bit (1 of 0) zijn. Een optelmachine zou er als volgt uit kunnen zien:
 
-.. figure:: _media/Optelmachine.jpg    
-    :alt: optelmachine
-    :width: 500
-    :align: center
+**TODO deze machine pas in het machinehoiofdstuk doen**
 
-    Optelmachine TODO SVG ERIN ZETTEN (base 2 variant)
+|
+|
+
+.. diagram:: BitAddition
+
+|
+|
 
 Als deze machine met elektronica zou bestaan, zou het ingangssignaal een draadje zijn waar eventueel spanning op staat. Als er spanning op staat, leest de machine het als een '1', anders als een '0'. Het is echter nog maar de vraag hoe je de binnenkant zou moeten maken. Een optelmachine doet namelijk al best een complexe taak. Om dit soort complexe machines te maken gebruik je vaak een aantal kleinere machines die aan elkaar verbonden zijn. Deze gedragen zich als geheel dan zoals een optelmachine. 
 
@@ -237,12 +256,18 @@ We kunnen bijvoorbeeld zeggen dat "waar" overeenkomt met 5V en "onwaar" overeenk
 werkelijkheid spanning altijd een beetje fluctueert. Daarom is het handiger om te zeggen dat "waar" overeenkomt met een spanning van 2.5 volt of hoger, en "onwaar" overeenkomt met een spanning van lager dan 2,5 volt.  
 In de figuur hieronder zie je een signaal die van "waar" (1) naar "onwaar" (0) gaat en weer terug. 
 
-.. figure:: _media/ElektronischeBit.png    
-    :alt: signaal
-    :width: 400
-    :align: center
+.. Wil deze figuur nog opnieuw designen, vind het moeilijk om het samenhangend te maken.
 
-    Signaal dat van "waar" naar "onwaar" gaat en weer terug.
+|
+
+.. diagram:: VoltageToBitConverter
+
+|
+|
+
+.. diagram:: BitAddition
+
+|
 
 Wiskundige machines bouwen
 ---------------------------
@@ -268,7 +293,7 @@ Hieronder zie je hoe je bijvoorbeeld een en-poort maakt. Het circuit maakt gebru
     Voorbeeld van een elektronische en-poort.
 
 
-De of-poort lijkt erg op de en-poort, maar de transistoren worden nu in parallel gezet in plaats van in serie. Dit zorgt ervoor wanneer er ook maar 
+De of-poort lijkt erg op de en-poort, maar de transistors worden nu in parallel gezet in plaats van in serie. Dit zorgt ervoor wanneer er ook maar 
 1 transistor is geactiveerd, het signaal al door wordt gegeven! Als beide inputs 'waar' zijn wordt het signaal ook doorgegeven.
 
 .. figure:: _media/OrPoort.png    

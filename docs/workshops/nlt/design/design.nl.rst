@@ -12,15 +12,10 @@ De robot zit dus niet vast op een bepaalde plek, maar kan bewegen naar de plek w
 
 
 
-.. diagram:: BitCounter
 
-.. diagram:: BitFlipper
 
-.. diagram:: BitAddition
 
-.. diagram:: BitAdditionSteps
 
-.. diagram:: BitAdditionSteps10bitCopy
 
 
 

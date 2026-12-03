@@ -197,6 +197,24 @@ export function WriteNumber(display, number, base, maxDigitCount, state = baseSt
     }
     return group;
 }
+export function WriteText(display, text, state = baseState)
+{
+    let realSquareWidth = squareWidth;
+    if ("newSquareWidth" in state){
+        realSquareWidth = state["newSquareWidth"];
+    }
+    let group = display.group();
+    for (let i = 0; i < text.length; i++){
+
+        let char = text[i];
+        if (char == ' ' || char == '' || char == null){
+            char = "";
+        }
+        group.add(SimpleBox(display, char, {base: 0, bitNumber: 0, state: state}).dmove( (i) * (realSquareWidth + borderWidth), 0));
+    }
+    return group;
+}
+
 export function WriteRawNumbers(display, numbers, state = baseState)
 {
     let realSquareWidth = squareWidth;

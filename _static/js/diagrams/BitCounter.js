@@ -2,10 +2,8 @@
 // initialize SVG.js
 
 import { blue, lightBlue, yellow, darkBlue, lightGray, darkGray, white, black, drawWhenVisible } from './Definitions/Base.js';
+import {baseState, WriteText, AddExponent, WriteClickableNumber,BaseButtonFunction, ButtonBox, SimpleBox, WriteRawNumbers, WriteNumber, AddConnector, borderWidth, squareWidth, boundingBoxWidth } from './Definitions/Box.js';
 
-let borderWidth = 8;
-let squareWidth = 100;
-let boundingBoxWidth = 20;
 let exponantialWidth = 36;
 
 let exponentials = ["⁰", "¹", "²", "³", "⁴", "⁵", "⁶"];
@@ -119,13 +117,27 @@ function Line(row, display, color)
 function Write(inhoud, row, naam, display, base)
 {
   let group = draw.group();
-  for (let i = 0; i < inhoud.length; i++) 
-  {
-    group.add(Box(inhoud[i],row,i, null,  display));
-    if (base != null){
-      group.add(Exponent(row,i,display,4,base, inhoud[i] == " "))
-    }
-  };
+  const boxState = {"doWritePowers" : base!=null, "color" : "blue", "newSquareWidth" : squareWidth};
+
+  // for (let i = 0; i < inhoud.length; i++) 
+  // {
+  //   group.add(Box(inhoud[i],row,i, null,  display));
+  //   if (base != null){
+  //     group.add(Exponent(row,i,display,4,base, inhoud[i] == " "))
+  //   }
+  // };
+  let boxes = group.group();
+  AddConnector(boxes, 4, true, false, boxState);
+
+  if (base != null){
+    WriteNumber(boxes, Number(inhoud), base, inhoud.length,boxState);
+
+  } else {
+    WriteText(boxes, inhoud,boxState);
+  }
+  boxes.dmove(squareWidth/2+borderWidth/2, squareWidth/2+borderWidth/2 + row * (borderWidth*3 + squareWidth));
+
+  
   
   var text = draw.text(naam);
   let fontSize = (squareWidth - (2 * borderWidth)) * 0.8;
