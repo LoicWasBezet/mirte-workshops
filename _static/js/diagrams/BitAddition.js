@@ -15,7 +15,7 @@ let values = [1,1];
 let lineX = screenWidth - boundingBoxWidth  - (squareWidth+borderWidth) - squareWidth/2;
 //let lineX = boundingBoxWidth  +(squareWidth+borderWidth) + squareWidth/2;
 let controls = null;
-let exponentState = {doWritePowers : false, base : 10}
+let exponentState = {doWritePowers : false, base : 2}
 
 function GenerateDisplay(display)
 {

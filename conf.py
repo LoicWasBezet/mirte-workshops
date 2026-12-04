@@ -15,7 +15,7 @@
 # sys.path.insert(0, os.path.abspath('.'))
 import glob, subprocess, sys, time, os, json
 from docutils import nodes
-from docutils.parsers.rst import Directive
+from docutils.parsers.rst import Directive, directives
 
 # Get git information
 try:
@@ -196,7 +196,42 @@ class DiagramDirective(Directive):
 
 def setup(app):
     app.add_directive("diagram", DiagramDirective)
+    app.add_directive('logic', LogicDirective)
+    app.connect('html-page-context', add_logic_js)
     app.articles = getArticles()
     copyArticles(app.articles)
     app.connect('build-finished', remove_copied_files)
 
+
+
+# Code underneath was provided by Claude for integration of another website for logic gates
+import html as _html
+
+class LogicDirective(Directive):
+    has_content = True
+    option_spec = {
+        'mode': directives.unchanged,       # full / design / connect / tryout / static
+        'showonly': directives.unchanged,   # e.g. "in out and or xor not"
+        'exportformat': directives.unchanged,
+        'height': directives.nonnegative_int,
+    }
+
+    def run(self):
+        attrs = f' style="height: {self.options.get("height", 400)}px;"'
+        for key in ('mode', 'showonly', 'exportformat'):
+            if key in self.options:
+                attrs += f' {key}="{_html.escape(self.options[key], quote=True)}"'
+        source = '\n'.join(self.content).strip()
+        inner = f'\n<script type="application/json">\n{source}\n</script>\n' if source else ''
+        return [nodes.raw('', f'<logic-editor{attrs}>{inner}</logic-editor>', format='html')]
+
+
+def add_logic_js(app, pagename, templatename, context, doctree):
+    """Load the 840 KB bundle only on pages that contain a logic editor."""
+    if doctree is None:
+        return
+    for node in doctree.findall(nodes.raw):
+        if '<logic-editor' in node.astext():
+            app.add_js_file('js/logic/bundle.js')
+            return
+# End of Claude's integration code

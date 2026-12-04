@@ -147,7 +147,33 @@ In de komende opdrachten gaan we oefenen met het omschrijven van getallen tussen
 Logica
 -----------------------------------------
 
-Je snapt nu hoe je binaire getallen kan optellen en hoe een computer binaire getallen kan opslaan. Maar hoe kan een computer nu zelfstandig de denkstappen maken om twee binaire getallen op te tellen? Daarvoor gebruik je logische poorten (*logic gates*).  Dit zijn componenten die een simpele logische denkstap kunnen uitvoeren. We gaan eerst kijken naar wat een logische poort precies doet, en later kijken hoe we ze kunnen bouwen als elektrische schakeling.
+.. logic::
+   :mode: full
+   :height: 500
+
+.. logic::
+   :mode: full
+   :showonly: in out and or xor not
+   :exportformat: superfence
+   :height: 500
+
+.. logic::
+   :mode: tryout
+   :showonly: in out and or xor not
+   :height: 200
+
+   {
+        v: 8,
+        opts: {showOnly: ['in', 'out', 'and', 'or', 'xor', 'not'], showGateTypes: true, animateWires: true},
+        components: {
+            in0: {type: 'in', pos: [160, 75], id: 0, val: 1},
+            not0: {type: 'not', pos: [320, 75], in: 1, out: 2},
+            out0: {type: 'out', pos: [485, 75], id: 3},
+        },
+        wires: [[0, 1], [2, 3]]
+    }
+
+Je weet nu wat binaire getallen zijn en hoe je ze zelf kan optellen, maar het is nog een raadsel hoe je een computer kan bouwen die dat ook kan. Om te snappen hoe dat in zijn gang gaat, moeten we eerst kijken naar een belangrijk concept dat erg veel in computers wordt gebruikt. Dit zijn logische poorten (*logic gates*). Dat zijn componenten die een simpele logische denkstap kunnen uitvoeren. We gaan eerst kijken naar wat een logische poort precies doet, en later kijken hoe we ze kunnen bouwen als elektrische schakeling.
 
 Logische poorten werken niet direct met getallen, maar met beweringen. Deze beweringen kunnen "waar" of "onwaar" zijn. Een poort krijgt meestal 1 of 2 waardes van beweringen binnen en geeft een waarde terug als antwoord. Zo'n poort kan je bijvoorbeeld vertellen of de bewering "Bewering A is niet waar" klopt. Deze poorten worden vaak gebruikt om denkstappen uit te voeren met binaire cijfers. Dan is 1 gelijk aan "waar" en 0 gelijk aan "onwaar".
 
@@ -238,6 +264,26 @@ A (in)      B (in)      C (uit)
 
     Schrijf voor de waarheidstabel van de OF-poort op hoe je elke regel moet lezen, net zoals onder de andere twee tabellen stond.
 
+
+
+|
+
+**Elektrische logicapoorten**
+
+In de context van elektronica komen de waardes van "waar" en "onwaar" overeen met of er spanning (V) op een draad staat. Dit komt overeen met onze definitie dat een bit met waarde 1 of 0 overeenkomt met respectievelijk wel of geen spanning op een draad. We kunnen bijvoorbeeld zeggen dat "waar" overeenkomt met 5V en "onwaar" overeenkomt met 0V. In het echt fluctueert spanning echter altijd een beetje. Daarom is het handiger om te zeggen dat "waar" overeenkomt met een spanning van 2.5 volt of hoger, en "onwaar" overeenkomt met een spanning van lager dan 2,5 volt. In de figuur hieronder zie je een signaal die van "waar" (1) naar "onwaar" (0) gaat en weer terug. 
+
+|
+
+.. diagram:: VoltageToBitConverter
+
+|
+
+
+|
+
+Logische poorten samenvoegen
+------------------------------------------
+
 **Exclusieve-of-poort**
 
 De exclusieve-of-poort (ook wel XOR-poort) lijkt erg op de OF-poort, behalve dat het geen "waar" teruggeeft als beide input beweringen waar zijn. Deze poort vertelt of de bewering "Precies 1 van deze 2 beweringen is waar." klopt.
@@ -260,11 +306,8 @@ Deze geeft dus "waar" terug als enkel de eerste of enkel de tweede waarde "waar"
     ?            ?            ?      
     ============ ============ ============
 
-Op de volgende pagina zullen we kijken naar hoe de xor-poort dan precies gemaakt kan worden van OF, EN en NIET-poorten.
+In een latere paragraaf zullen we kijken naar hoe de xor-poort dan precies gemaakt kan worden van OF, EN en NIET-poorten.
 
-|
-
-**Zelf poorten samenvoegen**
 
 Door poorten aan elkaar te koppelen kunnen we dus steeds complexere denkstappen maken. We gaan nu een combinatie van poorten bedenken dat ons vertelt of de bewering "Ik zou buiten nat worden." klopt. Dit moeten de poorten bedenken aan de hand van twee beweringen: "Het is buiten droog" en "Ik heb een paraplu bij me". We blijven droog als het droog is buiten of als we een paraplu bij ons hebben (of als beide het geval zijn). Als tenminste een van de twee beweringen waar zijn is de bewering "Ik zou buiten droog blijven." dus ook waar. Misschien zie je al welke poort we kunnen gebruiken om deze denkstap uit te voeren: de OF-poort! Kijk maar naar de waarheidstabel:
 
@@ -320,7 +363,7 @@ We kunnen dit echter ook korter opschrijven in één regel door de formule voor 
 De uitdrukking uit opdracht 11 "D = NOT (A OR B)" is redelijk lang. Hier is een betere term voor gedefinieerd: de NOR-poort. Deze gedraagt zich precies het zelfde als het resultaat van een OF-poort door een NIET-poort te halen. Door steeds complexere poorten op deze manier te definiëren kunnen we steeds complexere denkstappen uitvoeren zonder dat we steeds elke denkstap hoeven te beschrijven met EN-, OF- en NIET-poorten.
 
 Het aantal rijen dat een waarheidstabel heeft is gelijk aan het aantal combinaties van waardes van de input beweringen die je kan hebben. Als er maar één bewering aan de poort wordt gegeven, zijn er maar 2 mogelijkheden van de input waarde: waar en onwaar. Deze tabel heeft dan dus 2 rijen. 
-Als er 2 beweringen worden gegeven heb je 4 rijen nodig: bewering A waar en bewering B waar, A onwaar en B waar, A waar en B onwaar en ten slotte A onwaar en B onwaar. 
+Als er 2 beweringen worden gegeven heb je 4 rijen nodig aangezien er 4 situaties zijn: bewering A kan twee dingen zijn (waar en onwaar) en bewering B kan twee dingen zijn. Samen geeft dat 4 mogelijke situaties.
 
 .. admonition:: Opdracht 12
     :class: tip
@@ -331,10 +374,14 @@ Als er 2 beweringen worden gegeven heb je 4 rijen nodig: bewering A waar en bewe
 .. admonition:: Opdracht 13
     :class: tip
 
-    Stel je voor dat je een poort hebt die je vertelt of de bewering "Beweringen A en B zijn niet beide waar" klopt. Let goed op op het verschil tussen "niet beide" en "beide niet"!
-
-    Welke formule hoort bij deze bewering? 
+    Stel je voor dat je een poort hebt die kan berekenen of de bewering "Beweringen A en B zijn niet beide waar" klopt.
     
+    | A = een willekeurige bewering
+    | B = een willekeurige bewering
+    | C = "beweringen A en B zijn niet beide waar."
+
+    Welke formule voor C is correct? Let goed op op het verschil tussen "niet beide" en "beide niet"!
+
     | A) C = A AND (NOT B)
     | B) C = (NOT A) AND B
     | C) C = NOT (A AND B)
@@ -347,7 +394,12 @@ Als er 2 beweringen worden gegeven heb je 4 rijen nodig: bewering A waar en bewe
 
     Stel je voor dat je een poort hebt die je vertelt of de bewering "Beweringen A en B zijn beide niet waar" klopt. Let wederom goed op op het verschil tussen "niet beide" en "beide niet"!
 
-    Schrijf de formule op voor deze bewering met de Engelse-woorden notatie. Tip: je hebt enkel twee NOT's en een AND hiervoor nodig. 
+    
+    | A = een willekeurige bewering
+    | B = een willekeurige bewering
+    | C = "beweringen A en B zijn beide niet waar."
+
+    Schrijf de formule op voor deze bewering.
 
     C = ...
 
@@ -360,7 +412,7 @@ Als er 2 beweringen worden gegeven heb je 4 rijen nodig: bewering A waar en bewe
 
     We gaan een nieuwe poort bedenken. Deze poort geven we 3 beweringen als input, en vertelt je of de bewering "Bewering A of B of beide zijn waar en bewering C is waar." klopt. Deze bewering noemen we "D".
 
-    Schrijf de formule op van bewering D met de Engelse-woorden notatie. Doe dit door eerst een formule te maken voor "Bewering A of B of beide zijn waar." welke je E kan noemen. Vervolgens kan je met E en C een formule maken voor D ("Bewering E en C zijn waar."). Vervolgens kan je E vervangen door zijn formule (in haakjes) zodat je een formule voor D krijgt in een enkele regel.
+    Schrijf de formule op van bewering D. Doe dit door eerst een formule te maken voor "Bewering A of B of beide zijn waar." welke je E kan noemen. Vervolgens kan je met E en C een formule maken voor D ("Bewering E en C zijn waar."). Vervolgens kan je E vervangen door zijn formule (in haakjes) zodat je een formule voor D krijgt in een enkele regel.
 
     | E = ...
     | D = ... (functie van E en C)
@@ -381,90 +433,55 @@ Als er 2 beweringen worden gegeven heb je 4 rijen nodig: bewering A waar en bewe
     ...             ...             ...             ...
     =============== =============== =============== ===============
 
-|
+Wat heeft een computer nodig?
+------------------------------------
 
-**Elektrische logicapoorten**
+Zouden we zelf door de juiste onderdelen aan elkaar te koppelen een optelmachine kunnen maken? Dat is zeker mogelijk! Om zo'n machine te ontwerpen heb je echter tientallen of honderderden onderdelen nodig. Het is een flinke taak om een ontwerp te maken waar je al deze onderdelen koppelt. Om dit makkelijker te maken kunnen we eerst kleine bouwstenen maken die een bepaalde taak kunnen uitvoeren. Door vervolgens deze bouwstenen op de juiste manier aan elkaar te koppelen kunnen we de optelmachine ontwerpen zonder dat we alle losse onderdelen hoeven te bekijken. Deze bouwstenen kunnen van alles zijn, zoals een logische poort, een sensor, of een knop.
 
-In de context van elektronica komen de waardes van "waar" en "onwaar" overeen met of er spanning (V) op een draad staat. Dit komt overeen met onze definitie dat een bit met waarde 1 of 0 overeenkomt met respectievelijk wel of geen spanning op een draad. We kunnen bijvoorbeeld zeggen dat "waar" overeenkomt met 5V en "onwaar" overeenkomt met 0V. In het echt fluctueert spanning echter altijd een beetje. Daarom is het handiger om te zeggen dat "waar" overeenkomt met een spanning van 2.5 volt of hoger, en "onwaar" overeenkomt met een spanning van lager dan 2,5 volt.  
+Om een computer te maken die kan rekenen moeten we een samenstelling van onderdelen vinden die in de basis de volgende twee dingen kan: 
 
+1. Getallen opslaan.
+2. Simpele denkstappen maken.
 
+Met deze twee acties kunnen we al veel bereiken! Door simpele logische poorten aan elkaar te koppelen kunnen we ook complexe problemen oplossen. Je hebt nu al gezien dat een computer bits kan opslaan door spanning op een bepaalde draad te zetten (of juist niet), en dat je door bits in te voeren bij een logische poort een denkstap kan maken. De vraag is nu hoe je de logische poorten bij een computer kan inbouwen. We moeten dus een manier zien te vinden om een elektrische schakeling te maken die het gedrag van een logische poort nabootst! 
 
+In de volgende paragraaf gaan we kijken hoe we een elektrische logische poort kunnen maken. Ook gaan we kijken hoe we de juiste logische poorten aan elkaar kunnen schakelen om een optelmachine te maken. In het blok hieronder zie je een optelmachine. Aan het einde van de volgende paragraaf zal je de innerlijke werking van een simpele versie van deze machine zelf hebben ontworpen!
 
-
-**TODO misschien deze figuur gewoon weghalen? Lelijk en eigenlijk helemaal geen moeilijk concept?**
-
-In de figuur hieronder zie je een signaal die van "waar" (1) naar "onwaar" (0) gaat en weer terug. 
-
-.. Wil deze figuur nog opnieuw designen, vind het moeilijk om het samenhangend te maken.
-
-|
-
-.. diagram:: VoltageToBitConverter
-
-|
-
-
-
-Functieblokken
----------------------------
-
-Je snapt nu hoe je binaire getallen kan optellen en hoe een computer binaire getallen kan opslaan. Maar hoe kan een computer nu zelfstandig optellen met deze getallen? Zouden we zelf door de juiste onderdelen aan elkaar te koppelen een optelmachine kunnen maken? Dat is zeker mogelijk! Om zo'n machine te ontwerpen ga je echter tientallen onderdeeltjes nodig hebben. Het is een flinke taak om al deze onderdelen te koppelen en te zorgen dat ze allemaal goed samenwerken. Om dit makkelijker te maken kunnen we eerst kleine bouwstenen maken die een bepaalde taak kunnen uitvoeren. Door vervolgens deze bouwstenen op de juiste manier aan elkaar te koppelen kunnen we de optelmachine ontwerpen zonder dat we alle losse onderdelen hoeven te bekijken. 
-
-
-Om het denkwerk makkelijker te maken kijken we niet naar alle losse onderdeeltjes, maar gaan we gebruikmaken van functieblokken.
-
-Functieblok is een brede term voor elke groep onderdelen die een bouwsteen kunnen zijn in een apparaat en een functie uitvoeren. 
-
-Functieblokken zijn onderdelen die een bepaalde wiskundige bewerking uitvoeren. Er is een ingangssignaal dat de machine binnenkomt, en een uitgangssignaal dat de machine teruggeeft. Zo'n signaal kan bijvoorbeeld een bit (1 of 0) zijn. Een optelmachine zou er als volgt uit kunnen zien:
-
-
-
-**TODO deze machine pas in het machinehoiofdstuk doen**
-
-|
 |
 
 .. diagram:: BitAddition
 
 |
+
+Elektrische logische poorten bouwen
+-------------------------------------
+In de komende paragraaf gaan we kijken hoe we de eerder genoemde logische poorten kunnen maken als elektrische schakeling.
+
 |
 
-Als deze machine met elektronica zou bestaan, zou het ingangssignaal een draadje zijn waar eventueel spanning op staat. Als er spanning op staat, leest de machine het als een '1', anders als een '0'. Het is echter nog maar de vraag hoe je de binnenkant zou moeten maken. Een optelmachine doet namelijk al best een complexe taak. Om dit soort complexe machines te maken gebruik je vaak een aantal kleinere machines die aan elkaar verbonden zijn. Deze gedragen zich als geheel dan zoals een optelmachine. 
+**Elektrische EN-poort**
 
-
-Wiskundige machines bouwen
----------------------------
-Om een computer te maken die kan rekenen moeten we een samenstelling van onderdeeltjes vinden die in de basis de volgende twee dingen kan: 
-
-1. Getallen opslaan.
-2. Simpele logische stappen zetten.
-
-Met deze twee acties kunnen we al veel bereiken! Door simpele logische machines aan elkaar te koppelen kunnen we ook complexe problemen oplossen.
-
-Om aan punt 1 te voldoen kunnen we een getal opslaan door een aantal bits naast elkaar te zetten. Elk bit kan 0 of 1 zijn, dus door meerdere bits naast elkaar te zetten kunnen we grote getallen opslaan. 
-Zoals eerder gezegd, bestaat zo'n bit uit een draadje waar ofwel spanning op staat (1) ofwel geen spanning (0). Door meerdere van deze draadjes naast elkaar te zetten kunnen we grote getallen opslaan.
-
-Om aan punt 2 te voldoen heeft een computer bijvoorbeeld onderdelen nodig die twee getallen kunnen optellen of vermenigvuldigen. Deze zijn vaak gemaakt door meerdere logische machines zoals hierboven aan elkaar te koppelen. Nu is de vraag echter: hoe maak je een logiche poort met elektronische onderdelen? We gaan kijken naar circuits die als wiskundige machines werken. 
-
-Hieronder zie je hoe je bijvoorbeeld een en-poort maakt. Het circuit maakt gebruik van een serieschakeling. Zoals je weet, loopt er bij een serieschakeling geen stroom als er een schakelaar open staat. Omdat de input waardes beiden een schakelaar openzetten (transistor uitzetten) wanneer ze "onwaar" zijn, zal er alleen stroom lopen als beide inputs "waar" zijn. Door spanning te zetten op draden A en B kan je stroom laten lopen. Wanneer er spanning staat op zowel A als B, zal het lampje gaan branden en komt er spanning te staan op draad C. 
+Hieronder zie je hoe je een elektrische EN-poort maakt. Het circuit maakt gebruik van een serieschakeling. Zoals je weet, loopt er bij een serieschakeling geen stroom als er een schakelaar open staat. Omdat de input waardes beiden een schakelaar openzetten (transistor uitzetten) wanneer ze "onwaar" zijn, zal er alleen stroom lopen als beide inputs "waar" zijn. Door spanning te zetten op draden A en B kan je stroom laten lopen. Wanneer er spanning staat op zowel A als B, zal het lampje gaan branden en komt er spanning te staan op draad C. 
 
 .. figure:: _media/EnPoort.jpg    
     :alt: En-poort
     :width: 500
     :align: center
 
-    Voorbeeld van een elektronische en-poort.
+    Voorbeeld van een elektrische en-poort.
 
+|
 
-De of-poort lijkt erg op de en-poort, maar de transistors worden nu in parallel gezet in plaats van in serie. Dit zorgt ervoor wanneer er ook maar 
-1 transistor is geactiveerd, het signaal al door wordt gegeven! Als beide inputs 'waar' zijn wordt het signaal ook doorgegeven.
+**Elektrische OF-poort**
+
+De of-poort lijkt erg op de en-poort, maar de transistors worden nu in parallel gezet in plaats van in serie. Dit zorgt ervoor wanneer er ook maar 1 transistor is geactiveerd, het signaal al door wordt gegeven! Als beide inputs 'waar' zijn wordt het signaal ook doorgegeven.
 
 .. figure:: _media/OrPoort.png    
     :alt: xor poort
     :width: 400px
     :align: center
 
-    Voorbeeld van een elektronische of-poort.
+    Voorbeeld van een elektrische of-poort.
 
 
 
@@ -473,7 +490,6 @@ De of-poort lijkt erg op de en-poort, maar de transistors worden nu in parallel 
 
    Wil je weten hoe je de niet-machine en xor-machine daadwerkelijk maakt als circuit? Lees dan dit stukje:   :doc:`Hoe maak je poorten? <LogicaPoorten>`
 
-**TODO propositielogica toevoegen?**
 
 Stel nu dat we twee getallen hebben opgeslagen, beide met 1 bit (dus gelijk aan 0 of 1). 
 Hoe kunnen we dan deze getallen optellen? Dit doen we door de juiste logische poort(en) te gebruiken op de bits. De optelmachine zou er als volgt uitzien:
@@ -525,9 +541,6 @@ e. De twee waarheidstabellen die bij de vraagtekens horen zijn als het goed is g
 
 Als je weet hoe je de 2 poorten van hierboven moet bouwen, kan je nu dus ook een onderdeeltje bouwen die 2 bits kan optellen! Door dit 
 soort systemen aan elkaar te koppelen op steeds grotere schaal kan je complexe machines maken!
-
-
-
 
 
 Modules

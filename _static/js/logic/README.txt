@@ -1,0 +1,1 @@
+bundle.js from Pellet's Logic Circuit Simulator, taken from the logic-superfence pip package on 4/12/2026

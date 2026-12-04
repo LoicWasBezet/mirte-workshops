@@ -143,7 +143,7 @@ export function render(el)
     }
     const draw = SVG().addTo(el).size(screenWidth,screenHeight);
     el.style.userSelect = 'none';
-    draw.rect(screenWidth,screenHeight).fill(colorSelections["blue"].medium).radius(border*2);
+    //draw.rect(screenWidth,screenHeight).fill(colorSelections["blue"].medium).radius(border*2);
     
     let display = draw.group();
     const redraw = () => {GenerateDisplay(display);};

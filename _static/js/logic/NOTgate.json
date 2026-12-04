@@ -1,0 +1,10 @@
+{
+  v: 8,
+  opts: {showOnly: ['in', 'out', 'and', 'or', 'xor', 'not'], showGateTypes: true, animateWires: true},
+  components: {
+    in0: {type: 'in', pos: [160, 75], id: 0, val: 1},
+    not0: {type: 'not', pos: [320, 75], in: 1, out: 2},
+    out0: {type: 'out', pos: [485, 75], id: 3},
+  },
+  wires: [[0, 1], [2, 3]]
+}
