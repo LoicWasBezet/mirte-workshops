@@ -1,0 +1,14 @@
+{
+  v: 8,
+  opts: {showOnly: ['in', 'out', 'and', 'or', 'xor', 'not']},
+  components: {
+    and0: {type: 'and', pos: [335, 105], in: [0, 1], out: 2},
+    and1: {type: 'and', pos: [335, 185], in: [3, 4], out: 5},
+    not0: {type: 'not', pos: [205, 45], in: 6, out: 7},
+    not1: {type: 'not', pos: [205, 235], in: 8, out: 9},
+    in0: {type: 'in', pos: [65, 95], id: 10},
+    in1: {type: 'in', pos: [70, 195], id: 11},
+    out0: {type: 'out', pos: [550, 145], id: 12},
+    or0: {type: 'or', pos: [445, 145], in: [13, 14], out: 15},
+  }
+}
