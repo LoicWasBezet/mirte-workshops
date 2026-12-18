@@ -195,6 +195,7 @@ class DiagramDirective(Directive):
         return [nodes.raw('', html, format='html')]
 
 def setup(app):
+    app.add_directive('circuitjs', CircuitJSDirective)
     app.add_directive("diagram", DiagramDirective)
     app.add_directive('logic', LogicDirective)
     app.connect('html-page-context', add_logic_js)
@@ -204,7 +205,8 @@ def setup(app):
 
 
 
-# Code underneath was provided by Claude for integration of another website for logic gates
+# Code underneath was provided by Claude for integration of other websites for logic gates
+# J Pellet
 import html as _html
 
 class LogicDirective(Directive):
@@ -234,4 +236,50 @@ def add_logic_js(app, pagename, templatename, context, doctree):
         if '<logic-editor' in node.astext():
             app.add_js_file('js/logic/bundle.js')
             return
+
+#Falstad
+import re
+
+CIRCUITJS_BASE = 'https://www.falstad.com/circuit/circuitjs.html'
+
+class CircuitJSDirective(Directive):
+    """Embed a Falstad CircuitJS circuit.
+
+    Body: an exported link ("File > Export As Link") or just the ctz code.
+    """
+    has_content = True
+    option_spec = {
+        'height': directives.nonnegative_int,  # default 350
+        'editable': directives.flag,           # students may edit the circuit
+        'menu': directives.flag,               # show the menu bar
+        'sidebar': directives.flag,            # show the right-hand panel
+        'paused': directives.flag,             # start with the simulation paused
+    }
+
+    def run(self):
+        raw = ''.join(line.strip() for line in self.content)
+        m = re.search(r'ctz=([^&#\s]+)', raw)
+        ctz = m.group(1) if m else raw
+        if not ctz:
+            raise self.error('circuitjs: put an exported link or ctz code in the body')
+
+        params = [
+            f'ctz={ctz}',  # leave untouched: exactly as CircuitJS exported it
+            f'hideMenu={"false" if "menu" in self.options else "true"}',
+            f'hideSidebar={"false" if "sidebar" in self.options else "true"}',
+            'hideInfoBox=true',
+            f'editable={"true" if "editable" in self.options else "false"}',
+            'whiteBackground=true',
+            'euroResistors=true',
+        ]
+        if 'paused' in self.options:
+            params.append('running=false')
+
+        src = CIRCUITJS_BASE + '?' + '&'.join(params)
+        height = self.options.get('height', 350)
+        html = (f'<iframe class="circuitjs" src="{_html.escape(src, quote=True)}" '
+                f'style="width:100%;height:{height}px;border:1px solid #ccc;" '
+                f'loading="lazy" title="Interactieve schakeling"></iframe>')
+        return [nodes.raw('', html, format='html')]
+
 # End of Claude's integration code

@@ -4,6 +4,7 @@ Elektronica
 Inleiding
 -----------------
 
+
 .. admonition:: Voorkennis
    :class: margin
 
@@ -59,7 +60,7 @@ In het blok hieronder zie je dat een bepaalde hoeveelheid geschreven kan worden 
 
 In het blok hierboven zie je dat elk cijfer in de talstelsels een geel bolletje in de linkerbovenhoek heeft. Dit hebben we erbij gezet om het makkelijk te maken om te zien hoeveel elk cijfer waard is. De base kan je ook aangeven door het in de rechteronderhoek van een getal te zetten, zoals :math:`43_{10}` en :math:`101_{2}`. Dit hoeft niet met elk getal, maar is soms handig om aan te geven in welk stelsel je werkt. We noemen in het vervolg het minst significante cijfer (het meest rechtse cijfer) het nulde cijfer, het cijfer links daarvan het eerste cijfer, enzovoort. Bij base 10 is het nulde vak 1 waard en elk vak daar links van steeds 10 keer meer. 
 
-Kijk bijvoorbeeld naar :math:`342_{10}`. Het nulde cijfer voegt :math:`2 \cdot 10^0 = 2 \cdot 1 = 2_{10}` aan het totaal toe. Het eerste cijfer (de 4) voegt :math:`4 \cdot 10^1 = 4_{10}` toe aan het totaal. Op dezelfde manier voegt het tweede cijfer :math:`3 \cdot 10^2 = 300_{10}` aan het totaal toe. Merk op dat we het nulde vak het nulde heet omdat de waarde gelijk is aan 10 tot de macht nul. De waarde van het eerste vak komt overeen met tien tot de macht één, enzovoort. In het vervolg schrijven we in de gele bolletjes niet meer de machten, maar schrijven we het getal gewoon uit. Dit leest wat makkelijker. :math:`2^3` wordt dus bijvoorbeeld :math:`8`.
+Kijk bijvoorbeeld naar :math:`342_{10}`. Het nulde cijfer voegt :math:`2 \cdot 10^0 = 2 \cdot 1 = 2_{10}` aan het totaal toe. Het eerste cijfer (de 4) voegt :math:`4 \cdot 10^1 = 40_{10}` toe aan het totaal. Op dezelfde manier voegt het tweede cijfer :math:`3 \cdot 10^2 = 300_{10}` aan het totaal toe. Merk op dat we het nulde vak het nulde heet omdat de waarde gelijk is aan 10 tot de macht nul. De waarde van het eerste vak komt overeen met tien tot de macht één, enzovoort. In het vervolg schrijven we in de gele bolletjes niet meer de machten, maar schrijven we het getal gewoon uit. Dit leest wat makkelijker. :math:`2^3` wordt dus bijvoorbeeld :math:`8`.
 
 Bij binaire getallen is het nulde cijfer ook 1 waard. Elk cijfer links daarvan is echter steeds 2 keer zoveel waard in plaats van 10. Kijk bijvoorbeeld naar :math:`1101_{2}`: het nulde cijfer voegt :math:`1 \cdot 2^0 = 1 \cdot 1 = 1` toe aan het totaal. Het eerste cijfer links daarvan voegt :math:`1 \cdot 2^1 = 2` toe aan het totaal. Het tweede cijfer voegt :math:`0 \cdot 2^2 = 0` toe aan het totaal. Het derde cijfer voegt :math:`1 \cdot 2^3 = 8` toe aan het totaal. 1 + 2 + 0 + 8 = 11 dus :math:`1101_{2}` in base 10 is 11.
 
@@ -85,11 +86,59 @@ In het blok hieronder kan je zelf een binair getal maken door op de bits te klik
 
     Schrijf de volgende getallen met de hand uit in base 2: 0, 1, 2, 3, 5, 6, 11 en 16.
 
+We kunnen een formule bedenken voor de hoogste waarde die we kunnen opslaan met een bepaald aantal bits. Deze formule kunnen we krijgen met een wiskundig bewijs. De hoogste waarde die je met een getal met 1 bit kan opslaan is :math:`2^{0} = 1`. Met 2 bits wordt dat :math:`2^{1} + 2^{0}= 3`. Dit patroon blijft standhouden, dus kunnen we schrijven dat voor een x aantal bits het maximum M gelijk is aan: 
+
+.. math::
+
+    M = 2^{x-1} + 2^{x-2} + 2^{x-3} + ... + 2^{0}  
+
+Dit kan veel rekenwerk zijn. We kunnen een simpelere formule maken. Eerst vermenigvuldigen we beide kanten met 2:
+
+.. math::
+    
+    2 \cdot M= 2^{x} + 2^{x-1} + 2^{x-2} + ... + 2^{1} 
+
+Vervolgens tellen we 1 bij elke kant op:
+
+
+.. math::
+    
+    2 \cdot M + 1 = 2^{x} + 2^{x-1} + 2^{x-2} + ... + 2^{1} + 1 \\
+    2 \cdot M + 1 = 2^{x} + 2^{x-1} + 2^{x-2} + ... + 2^{1} + 2^{0}  
+
+Nu kunnen we aan beide kanten M eraf halen. Onthoud dat :math:`M = 2^{x-1} + 2^{x-2} + 2^{x-3} + ... + 2^{0}`.
+
+.. math::
+
+    M + 1 = 2^{x}
+    M = 2^{x}-1
+
+Nu hebben we een formule voor het hoogste getal die we met een x aantal bits kunnen opschrijven!  
+
 
 .. admonition:: Opdracht 3
     :class: tip
 
-    Waarom is 15 het hoogste getal wat je kan maken met 4 bits? Wat is het hoogste getal dat je zou kunnen schrijven met 5 bits?
+    Met 4 bits kan je 16 verschillende getallen representeren (:math:`2^{4}`). Hoezo heeft het getal 16 in base 2 dan 5 bits nodig? (:math:`16_{10} = 10000_{2}`)
+
+.. admonition:: Opdracht 3.5 
+    :class: tip
+
+    In de onderstaande tabel staat hoeveel combinaties van eenen en nullen je kan maken met een bepaald aantal bits, en wat de hoogste waarde is die je in base 2 kan opslaan met dat aantal bits.
+
+    =================== =================== ===================
+    Aantal bits         Aantal combinaties  Hoogste waarde
+    =================== =================== ===================
+    1                   2                   :math:`1_{10}` 
+    2                   4                   :math:`3_{10}`
+    3                   8                   :math:`7_{10}`
+    4                   ?                   ?
+    5                   ?                   ?
+    6                   ?                   ?
+    7                   ?                   ?
+    8                   ?                   ?
+    =================== =================== ===================
+
 
 .. admonition:: Opdracht 4
     :class: tip
@@ -156,10 +205,13 @@ Logische poorten werken niet direct met getallen, maar met beweringen. Deze bewe
 
 |
 
-**De NIET-poort en waarheidstabellen**
+**De NOT-poort en waarheidstabellen**
 
-De poort die deze bewering ("Bewering A is niet waar") beoordeelt heet de NIET-poort. Deze poort krijgt een waarde van een bewering "A" binnen ("waar" of "onwaar") en geeft het tegenovergestelde terug. Je noteert het gebruik van een NIET-poort met het Engelse woord voor "niet" als B = NOT A. Je leest het dus als "B is waar als A niet waar is, en andersom". Hieronder zie je het gebruikelijke icoon van een NIET-poort. Probeer maar eens op de input bit aan de linkerkant te klikken en kijk wat er gebeurt met de output.
+De poort die deze bewering ("Bewering A is niet waar") beoordeelt heet de NOT-poort. Deze poort krijgt een waarde van een bewering "A" binnen ("waar" of "onwaar") en geeft het tegenovergestelde terug. Je noteert het gebruik van een NOT-poort met het Engelse woord voor "niet" als B = NOT A. Je leest het dus als "B is waar als A niet waar is, en andersom". Hieronder zie je het gebruikelijke icoon van een NOT-poort. Probeer maar eens op de input bit aan de linkerkant te klikken en kijk wat er gebeurt met de output.
 
+.. logic::
+   :mode: Full
+   :height: 500
 
 .. logic::
    :mode: tryout
@@ -178,13 +230,13 @@ De poort die deze bewering ("Bewering A is niet waar") beoordeelt heet de NIET-p
     }
 
 
-Om het gedrag van zo'n poort weer te geven, worden waarheidstabellen gebruikt. Dit zijn tabellen die voor elke mogelijke input van de poort de resulterende output laten zien. Deze waardes staan dan samen op een rij (horizontaal). In een waarheidstabel staan op elke rij dus waardes die allemaal tegelijk kunnen voorkomen. Je komt dus nooit een rij tegen waar een bewering genaamd A "waar" is en de bewering "A is niet waar" ook waar is, aangezien deze nooit tegelijk waar kunnen zijn! De waarheidstabel van de NIET-poort is als volgt:
+Om het gedrag van zo'n poort weer te geven, worden waarheidstabellen gebruikt. Dit zijn tabellen die voor elke mogelijke input van de poort de resulterende output laten zien. Deze waardes staan dan samen op een rij (horizontaal). In een waarheidstabel staan op elke rij dus waardes die allemaal tegelijk kunnen voorkomen. Je komt dus nooit een rij tegen waar een bewering genaamd A "waar" is en de bewering "A is niet waar" ook waar is, aangezien deze nooit tegelijk waar kunnen zijn! De waarheidstabel van de NOT-poort is als volgt:
 
 | A is de originele bewering.
 | B is de bewering "A is niet waar".
 
 ============= =================
-NIET-poort: B = NOT A
+NOT-poort: B = NOT A
 -------------------------------
 A (in)        B (uit)
 ============= =================
@@ -192,10 +244,10 @@ Onwaar        Waar
 Waar          Onwaar
 ============= =================
 
-In het vervolg gaan we binaire cijfers gebruiken in plaats van waar en onwaar in de tabellen. Hier is bijvoorbeeld de NIET-poort in de binaire representatie:
+In het vervolg gaan we binaire cijfers gebruiken in plaats van waar en onwaar in de tabellen. Hier is bijvoorbeeld de NOT-poort in de binaire representatie:
 
 ============== ==============
-NIET-poort: B = NOT A
+NOT-poort: B = NOT A
 -----------------------------
 A (in)         B (uit)
 ============== ==============
@@ -213,9 +265,9 @@ Stel dat bewering A "Het is buiten donker." is en je vervolgens stelt dat beweri
 
 |
 
-**De EN-poort**
+**De AND-poort**
 
-De EN-poort krijgt twee waardes van beweringen gegeven (A en B), en vertelt je dan of de bewering "Beweringen A en B zijn waar." waar is. Die bewering noemen we hier "C". Het geeft dus de waarde "waar" terug als beweringen A en B "waar" zijn, en geeft "onwaar" terug als een of beide van de beweringen A en B gelijk zijn aan "onwaar". Je kan een EN-poort noteren met het Engelse woord voor "en" als C = A AND B.  Je leest het dus als "C is alleen waar als A en B waar zijn". Hieronder zie je het icoon die bij de EN-poort hoort. Probeer weer te klikken op de input bits aan de linkerkant en kijk wat er gebeurt met de output aan de rechterkant.
+De AND-poort krijgt twee waardes van beweringen gegeven (A en B), en vertelt je dan of de bewering "Beweringen A en B zijn waar." waar is. Die bewering noemen we hier "C". Het geeft dus de waarde "waar" terug als beweringen A en B "waar" zijn, en geeft "onwaar" terug als een of beide van de beweringen A en B gelijk zijn aan "onwaar". Je kan een AND-poort noteren met het Engelse woord voor "en" als C = A AND B.  Je leest het dus als "C is alleen waar als A en B waar zijn". Hieronder zie je het icoon die bij de AND-poort hoort. Probeer weer te klikken op de input bits aan de linkerkant en kijk wat er gebeurt met de output aan de rechterkant.
 
 
 
@@ -233,13 +285,13 @@ De EN-poort krijgt twee waardes van beweringen gegeven (A en B), en vertelt je d
             and0: {type: 'and', pos: [285, 75], in: [3, 4], out: 5},
             out0: {type: 'out', pos: [425, 75], id: 6, name: 'C'},
         },
-        wires: [[5, 6], [1, 3], [2, 4]]
+        wires: [[1, 3], [2, 4], [5, 6]]
    }
 
 De waarheidstabel van deze poort is als volgt:       
 
 =========== =========== ===========
-EN-poort: C = A AND B                
+AND-poort: C = A AND B                
 -----------------------------------
 A (in)      B (in)      C (uit)      
 =========== =========== ===========
@@ -258,9 +310,9 @@ Deze 4 regels hierboven lees je als volgt:
 
 |
 
-**De OF-poort**
+**De OR-poort**
 
-Deze poort vertelt je of de bewering "Bewering A of bewering B is waar." waar is. Deze geeft enkel "waar" terug als ten minste 1 van de 2 gegeven beweringen waar is en dus ook als beide beweringen waar zijn. Je noteert dit met het Engelse woord voor "of" als C = A OR B. Je leest dit dus als "C is waar als A of B of beide waar zijn". Hieronder zie je het icoon van de OF-poort. Probeer weer de input te veranderen en kijk wat er gebeurt met de output.
+Deze poort vertelt je of de bewering "Bewering A of bewering B is waar." waar is. Deze geeft enkel "waar" terug als ten minste 1 van de 2 gegeven beweringen waar is en dus ook als beide beweringen waar zijn. Je noteert dit met het Engelse woord voor "of" als C = A OR B. Je leest dit dus als "C is waar als A of B of beide waar zijn". Hieronder zie je het icoon van de OR-poort. Probeer weer de input te veranderen en kijk wat er gebeurt met de output.
 
 .. logic::
    :mode: tryout
@@ -286,7 +338,7 @@ Deze poort vertelt je of de bewering "Bewering A of bewering B is waar." waar is
     Gebruik het bovenstaande diagram om de kolom van C in te vullen in de onderstaande waarheidstabel.
     
     =========== =========== ===========
-    OF-poort: C = A OR B                  
+    OR-poort: C = A OR B                  
     -----------------------------------
     A (in)      B (in)      C (uit)   
     =========== =========== ===========
@@ -302,7 +354,7 @@ Deze poort vertelt je of de bewering "Bewering A of bewering B is waar." waar is
 .. admonition:: Opdracht 9
     :class: tip
 
-    Schrijf voor de waarheidstabel van de OF-poort op hoe je elke regel moet lezen, net zoals onder de andere twee waarheidstabellen stond.
+    Schrijf voor de waarheidstabel van de OR-poort op hoe je elke regel moet lezen, net zoals onder de andere twee waarheidstabellen stond.
 
 
 Het aantal rijen dat een waarheidstabel heeft is gelijk aan het aantal combinaties van waardes van de input beweringen die je kan hebben. Als er maar één bewering aan de poort wordt gegeven, zijn er maar 2 mogelijkheden van de input waarde: waar en onwaar. Deze tabel heeft dan dus 2 rijen. Als er 2 beweringen worden gegeven heb je 4 rijen nodig aangezien er 4 situaties zijn: bewering A kan twee dingen zijn (waar en onwaar) en bewering B kan twee dingen zijn. Samen geeft dat 4 mogelijke situaties.
@@ -323,10 +375,10 @@ Nu weet je wat logische poorten zijn: simpele wiskundige "machines" die een eenv
 
 
 
-**EXLUSIEVE-OF-poort**
+**EXCLUSIVE-OR-poort**
 
 
-Door poorten aan elkaar te koppelen kunnen we steeds complexere denkstappen maken. Door de EN-, NIET- en OF-poorten te combineren kunnen we bijvoorbeeld de EXLUSIEVE-OF-poort krijgen. De EXLUSIEVE-OF-poort (ook wel XOR-poort) lijkt erg op de OF-poort, behalve dat het geen "waar" teruggeeft als beide input beweringen waar zijn. Deze poort beoordeelt de bewering "Precies 1 van deze 2 beweringen is waar". In het Engels wordt in plaats van de term "exclusieve of" de term "xor" gebruikt. Je noteert een XOR-poort als "C = A XOR B". Je leest dit als "C is waar als A of B waar is, maar niet beide". Hieronder zie je het icoontje die bij de XOR-poort hoort.
+Door poorten aan elkaar te koppelen kunnen we steeds complexere denkstappen maken. Door de AND-, NOT- en OR-poorten te combineren kunnen we bijvoorbeeld de EXCLUSIVE-OR-poort krijgen. De EXCLUSIVE-OR-poort (ook wel XOR-poort) lijkt erg op de OR-poort, behalve dat het geen "waar" teruggeeft als beide input beweringen waar zijn. Deze poort beoordeelt de bewering "Precies 1 van deze 2 beweringen is waar". Je noteert een XOR-poort als "C = A XOR B". Je leest dit als "C is waar als A of B waar is, maar niet beide". Hieronder zie je het icoontje die bij de XOR-poort hoort.
 
 .. logic::
    :mode: tryout
@@ -339,13 +391,13 @@ Door poorten aan elkaar te koppelen kunnen we steeds complexere denkstappen make
         components: {
             in0: {type: 'in', pos: [150, 45], id: 1, name: 'A'},
             in1: {type: 'in', pos: [150, 105], id: 2, name: 'B'},
+            xor0: {type: 'xor', pos: [285, 75], in: [3, 4], out: 5},
             out0: {type: 'out', pos: [425, 75], id: 6, name: 'C'},
-            xor0: {type: 'xor', pos: [285, 75], in: [7, 8], out: 9},
         },
-        wires: [[1, 7], [2, 8], [9, 6]]
+        wires: [[1, 3], [2, 4], [5, 6]]
     }
 
- Door steeds complexere poorten op deze manier te definiëren kunnen we steeds complexere denkstappen uitvoeren zonder dat we steeds elke denkstap hoeven te beschrijven met EN-, OF- en NIET-poorten. Als we de XOR poort bijvoorbeeld niet zouden hebben gedefinieerd, zou je dus niet A XOR B schrijven, maar (A AND (NOT B)) OR ((NOT A) AND B). Je ziet dat het dus heel nuttig is om verschillende poorten aan elkaar te koppelen en ze tot nieuw onderdeel te benoemen.
+ Door steeds complexere poorten op deze manier te definiëren kunnen we steeds complexere denkstappen uitvoeren zonder dat we steeds elke denkstap hoeven te beschrijven met AND-, OR- en NOT-poorten. Als we de XOR poort bijvoorbeeld niet zouden hebben gedefinieerd, zou je dus niet A XOR B schrijven, maar (A AND (NOT B)) OR ((NOT A) AND B). Je ziet dat het dus heel nuttig is om verschillende poorten aan elkaar te koppelen en ze tot nieuw onderdeel te benoemen.
 
 
 .. admonition:: Opdracht 10
@@ -370,7 +422,7 @@ Door poorten aan elkaar te koppelen kunnen we steeds complexere denkstappen make
 
     **Uitdagend**
 
-    Een XOR-poort kan worden gemaakt met 1 OF-, 2 NOT- en 2 EN-poorten. Hieronder staan deze poorten en de input en output al, maar de verbindingen ontbreken nog. Maak de juiste verbindingen om het gedrag van een XOR-poort te maken.
+    Een XOR-poort kan worden gemaakt met 1 OR-, 2 NOT- en 2 AND-poorten. Hieronder staan deze poorten en de input en output al, maar de verbindingen ontbreken nog. Maak de juiste verbindingen om het gedrag van een XOR-poort te maken. Leg ook uit waarom deze poorten het gedrag van een XOR-poort creeëren.
 
     .. logic::
         :mode: Connect
@@ -392,6 +444,14 @@ Door poorten aan elkaar te koppelen kunnen we steeds complexere denkstappen make
             }
         }
     
+**Toets "w" om connecties te kunnen maken**
+
+.. circuitJS::
+    :height: 500
+    :editable: 
+
+    https://www.falstad.com/circuit/circuitjs.html?ctz=DwYwlgTgBAZgvAIgIwKgFwM6IAwDpsEECsqYIiSuRBALAEw0DsRAHE0XUSVCAEaLVUAB34JBUAG4QBqALaYBAUwC0SFAD4AUFCjAAMlAAeiGiyhIAbNijXL2VPAR0EAei079Rk2boMbUXxoHRGc3bV0AWS8xJDpzAE44oisE51gQ13ddAElotTj4i3NGIsLghHsoDAAbHCpUAAswGTCPXONkWICWMyQS7pZyypq67iaWrOAAQQA7ABNohlsaGigAZjWipBWhzPDp+cWaayX1zYDj3dbdAHloDs3exKgaC1WkRKvJw2jlc8siso6LYLPFdlVmk4guhFIgpnsPD8On8fGskFAgXE6BYUOkKqgMJCGKg0LCEAAhAA6MwRuiRAn6H3iUCI8TWAToYLxwyJ0NJiAAwtS9sAXOAIFogA
+
 
 **Een eenvoudige denkende machine**
 
@@ -414,18 +474,18 @@ A (in)          B (in)          C (uit)
 
 Let op, de 4 rijen staan hier in een andere volgorde dan bij de tabel van de poort die eerder is gegeven, maar het beschrijft exact hetzelfde gedrag. De volgorde van de rijen in een waarheidstabel maakt niet uit. Het gaat er immers om dat een bepaalde input dezelfde output geeft in beide tabellen.
 
-Welke poort kunnen we gebruiken voor deze denkstap?
+Kijk of je de combinatie van rijen uit de bovenstaande waarheidstabel herkent. Welke poort kunnen we gebruiken voor deze denkstap? 
 
-|A) NIET-poort
-|B) EN-poort
-|C) OF-poort
-|D) XOR-poort
+| A) NOT-poort
+| B) AND-poort
+| C) OR-poort
+| D) XOR-poort
 
-.. dropdown:: Bekijk het antwoord
+.. dropdown:: Antwoord
     :color: info
     :icon: light-bulb
 
-    Het juiste antwoord is C. Deze waarheidstabel hoort bij een OF-poort! Elke rij die in onderstaande tabel staat staat ook in de bovenstaande tabel van ons vraagstuk.
+    Het juiste antwoord is C. Deze waarheidstabel hoort bij een OR-poort! Elke rij die in onderstaande tabel staat staat ook in de bovenstaande tabel van ons vraagstuk.
 
     =============== =============== ===============
     C = A OR B                    
@@ -438,7 +498,7 @@ Welke poort kunnen we gebruiken voor deze denkstap?
     1               1               1      
     =============== =============== ===============
 
-We weten nu echter nog niet direct of onze bewering "Ik zou buiten nat worden." klopt. Daarvoor moeten we de bewering die uit onze poort komt ook nog eens door een NIET-poort halen. Immers, de bewering over of je nat wordt is gelijk aan het tegenovergestelde van de bewering dat je droog blijft. In de volgende opdracht ga je de waarheidstabel maken om te ontdekken wanneer deze bewering klopt en wanneer niet.
+We weten nu echter nog niet direct of onze bewering "Ik zou buiten nat worden." klopt. Daarvoor moeten we de bewering die uit onze poort komt ook nog eens door een NOT-poort halen. Immers, de bewering over of je nat wordt is gelijk aan het tegenovergestelde van de bewering dat je droog blijft. In de volgende opdracht ga je de waarheidstabel maken om te ontdekken wanneer deze bewering klopt en wanneer niet.
 
 We noemen de bewering "Ik zou buiten nat worden." bewering D. Om D te kunnen berekenen kunnen we 2 formules gebruiken:
 
@@ -483,7 +543,7 @@ We kunnen dit echter ook korter opschrijven in één regel door de formule voor 
 
     .. logic::
         :mode: Design
-        :showonly: in out and or xor not
+        :showonly: and or xor not
         :height: 400
 
         {
@@ -498,7 +558,7 @@ We kunnen dit echter ook korter opschrijven in één regel door de formule voor 
 
 
 
-De uitdrukking uit opdracht 11 "D = NOT (A OR B)" is redelijk lang. Hier is een betere term voor gedefinieerd: de NOR-poort. Deze gedraagt zich precies het zelfde als het resultaat van een OF-poort door een NIET-poort te halen. Op een vergelijkbare manier is de NAND-poort gedefinieerd: "D = NOT (A AND B)". In de praktijk worden NOR- en NAND-poorten meer gebruikt dan OR- en AND-poorten in computers. Dat komt doordat ze met minder transistors te maken zijn: een AND-poort is eigenlijk een NAND-poort met nog een NIET-poort erachter.
+De uitdrukking uit opdracht 11 "D = NOT (A OR B)" is redelijk lang. Hier is een betere term voor gedefinieerd: de NOR-poort. Deze gedraagt zich precies het zelfde als het resultaat van een OR-poort door een NOT-poort te halen. Op een vergelijkbare manier is de NAND-poort gedefinieerd: "D = NOT (A AND B)". In de praktijk worden NOR- en NAND-poorten meer gebruikt dan OR- en AND-poorten in computers. Dat komt doordat ze met minder transistors te maken zijn: een AND-poort is eigenlijk een NAND-poort met nog een NOT-poort erachter.
 
 
 .. admonition:: Opdracht 13
@@ -558,7 +618,7 @@ De uitdrukking uit opdracht 11 "D = NOT (A OR B)" is redelijk lang. Hier is een 
     
     .. logic::
         :mode: Design
-        :showonly: in out and or xor not
+        :showonly: and or xor not
         :height: 400
 
         {
@@ -587,16 +647,9 @@ De uitdrukking uit opdracht 11 "D = NOT (A OR B)" is redelijk lang. Hier is een 
 Elektrische logische poorten bouwen
 -------------------------------------
 
-Je hebt nu al gezien dat een computer bits kan opslaan door spanning op een bepaalde draad te zetten (of juist niet), en dat je door bits in te voeren bij een logische poort een denkstap kan maken. De vraag is nu hoe je de logische poorten bij een computer kan inbouwen. We moeten dus een manier zien te vinden om een elektrische schakeling te maken die het gedrag van een logische poort nabootst! 
+Je hebt nu al gezien dat een computer bits kan opslaan door spanning op een bepaalde draad te zetten (of juist niet), en dat je door bits in te voeren bij een logische poort een denkstap kan maken. We willen nu weten hoe we logische poorten bij een computer kunnen inbouwen. We moeten dus een manier zien te vinden om een elektrische schakeling te maken die het gedrag van een logische poort nabootst! 
 
-In de komende paragraaf gaan we kijken hoe we een elektrische logische poort kunnen maken. Daarna gaan we kijken hoe we de juiste logische poorten aan elkaar kunnen schakelen om een optelmachine te maken. In het blok hieronder zie je een optelmachine. Aan het einde van de volgende twee paragrafen zal je de innerlijke werking van een simpele versie van deze machine zelf hebben ontworpen!
-
-|
-
-.. diagram:: BitAddition
-
-|
-
+In de komende paragraaf gaan we kijken hoe we een elektrische logische poort kunnen maken. Daarna gaan we kijken hoe we de juiste logische poorten aan elkaar kunnen schakelen om een optelmachine te maken. 
 
 **Elektrische logicapoorten**
 
@@ -610,9 +663,9 @@ In de context van elektronica komen de waardes van "waar" en "onwaar" overeen me
 
 |
 
-**Elektrische EN-poort**
+**Elektrische AND-poort**
 
-Hieronder zie je hoe je een elektrische EN-poort maakt. Het circuit maakt gebruik van een serieschakeling. Zoals je weet, loopt er bij een serieschakeling geen stroom als er een schakelaar open staat. Omdat de input waardes beiden een schakelaar openzetten (transistor uitzetten) wanneer ze "onwaar" zijn, zal er alleen stroom lopen als beide inputs "waar" zijn. Door spanning te zetten op draden A en B kan je stroom laten lopen. Wanneer er spanning staat op zowel A als B, zal het lampje gaan branden en komt er spanning te staan op draad C. 
+Hieronder zie je hoe je een elektrische AND-poort maakt. Het circuit maakt gebruik van een serieschakeling. Zoals je weet, loopt er bij een serieschakeling geen stroom als er een schakelaar open staat. Omdat de input waardes beiden een schakelaar openzetten (transistor uitzetten) wanneer ze "onwaar" zijn, zal er alleen stroom lopen als beide inputs "waar" zijn. Door spanning te zetten op draden A en B kan je stroom laten lopen. Wanneer er spanning staat op zowel A als B, zal het lampje gaan branden en komt er spanning te staan op draad C. 
 
 .. figure:: _media/EnPoort.jpg    
     :alt: En-poort
@@ -623,7 +676,7 @@ Hieronder zie je hoe je een elektrische EN-poort maakt. Het circuit maakt gebrui
 
 |
 
-**Elektrische OF-poort**
+**Elektrische OR-poort**
 
 De of-poort lijkt erg op de en-poort, maar de transistors worden nu in parallel gezet in plaats van in serie. Dit zorgt ervoor wanneer er ook maar 1 transistor is geactiveerd, het signaal al door wordt gegeven! Als beide inputs 'waar' zijn wordt het signaal ook doorgegeven.
 
@@ -645,7 +698,15 @@ De of-poort lijkt erg op de en-poort, maar de transistors worden nu in parallel 
 Het ontwerpen van een optelmachine
 --------------------------------------
 
-In deze paragraaf ga je zelf de optelmachine ontwerpen. Laten we eerst kijken naar hoe we ookalweer binaire getallen kunnen optellen:
+In het blok hieronder zie je een optelmachine. Aan het einde van deze paragraaf zal je de innerlijke werking van een simpele versie van deze machine zelf hebben ontworpen!
+
+|
+
+.. diagram:: BitAddition
+
+|
+
+Laten we eerst kijken naar hoe we ookalweer handmatig binaire getallen kunnen optellen:
 
 |
 
@@ -653,14 +714,11 @@ In deze paragraaf ga je zelf de optelmachine ontwerpen. Laten we eerst kijken na
 
 |
 
-Als je naar de stappen hieronder kijkt is er eigenlijk maar 1 echte denkstap die telkens gedaan wordt: per kolom worden de 2 bits van de 2 getallen opgeteld, samen met de bit in het bovenste grijze vak. Alle andere stappen gaan over welke bit vervolgens waarheen moet gaan. De machine die wij gaan oplossen moet 1 zo'n stap kunnen doen.
+Als je naar de stappen hieronder kijkt is er eigenlijk maar 1 echte denkstap die telkens gedaan wordt: per kolom worden de 2 bits van de 2 getallen opgeteld, eventueel samen met een onthouden 1 in het bovenste grijze vak. Met deze 3 bits worden 2 bits berekend: de antwoord bit en de onthoud bit. De antwoord bit is de bit die in het antwoordvakje blijft staan. De 
 
-Onze machine krijgt 3 bits binnen: een bit van het eerste getal (A), een bit van het tweede getal (B) en de bit die vertelt of we nog een 1 moesten onthouden (C). Onze machine geeft vervolgens een getal van 2 bits terug, die gelijk is aan de som van A B en C. 
+Alle andere stappen gaan over welke bit vervolgens waarheen moet gaan. De machine die wij gaan ontwerpen moet deze stap kunnen maken. Eerst gaan we een machine ontwerpen die enkel de 2 bits van de 2 getallen optelt. Vervolgens gaan we een machine maken die ook de onthouden bit mee kan nemen.
 
-
-
-Stel nu dat we twee getallen hebben opgeslagen, beide met 1 bit (dus gelijk aan 0 of 1). 
-Hoe kunnen we dan deze getallen optellen? Dit doen we door de juiste logische poort(en) te gebruiken op de bits. De optelmachine zou er als volgt uitzien:
+Onze eerste machine krijgt 2 bits binnen: een bit van het eerste getal (A) en een bit van het tweede getal (B). Onze machine geeft vervolgens een getal van 2 bits terug, die gelijk is aan de som van A en B. Voor beide bits geldt dat ze berekend kunnen worden door A en B door een enkele logische poort te halen. 
 
 .. figure:: _media/TweeBitsOptelMachine.jpg    
     :alt: Optelmachine voor 2 bits
@@ -671,44 +729,197 @@ Hoe kunnen we dan deze getallen optellen? Dit doen we door de juiste logische po
 
 Hierbij zijn de twee vraagtekens logische poorten. Nu moeten we enkel nog uitzoeken welke dan precies. Dit ga je in de komende opdracht doen!
 
-
-**Opdracht 1**
+.. admonition:: Opdracht 1
+    :class: tip
     
-We willen bepalen welke poorten we nodig hebben om de som van 2 bits te berekenen. We hebben dus twee cijfers die ofwel 0 ofwel 1 gaan zijn 
-en willen weten hoe we het resultaat kunnen berekenen. 
+    Wat zijn alle mogelijke resultaten wanneer je 2 bits (A en B) optelt? 
 
-a. Wat zijn alle antwoorden die mogelijk zijn?
-    Gebruik eventueel het diagram als basis. Schrijf de mogelijke antwoorden op in base 2:
+.. admonition:: Opdracht 2
+    :class: tip
+    
+    Hoeveel bits heb je nodig zodat elk mogelijke antwoord opgeslagen kan worden?
+    Tip: Met 1 bit kan je alleen 0 en 1 opschrijven, terwijl je met 8 bits bijvoorbeeld al de getallen 0 tot en met 255 (:math:`2^{8}-1`) kan opslaan.
 
-.. figure:: _media/TweebitsOptelTemplate3.jpg    
-    :alt: opteltemplate
-    :width: 300
-    :align: center
 
-| 0 + 0 = ? (base 2) 
-| 0 + 1 = ? (base 2) 
-| 1 + 0 = ? (base 2) 
-| 1 + 1 = ? (base 2) 
+.. admonition:: Opdracht 3
+    :class: tip
 
-b. Hoeveel bits heb je nodig zodat elk mogelijke antwoord opgeslagen kan worden?
-    Tip: Met 1 bit kan je alleen 0 en 1 opschrijven, terwijl je met 8 bits bijvoorbeeld al de getallen 0 tot en met 255 kan opslaan.
+    | A = een bit van het eerste getal
+    | B = een bit van het tweede getal
+    | D-0 = de nulde bit van A + B
+    | D-1 = de eerste bit van A + B
 
-d. Vul in de eerste tabel hieronder de som in van elke combinatie van 1 en 0. Vul vervolgens de juiste waardes in in de twee waarheidstabellen die overeenkomen met de twee vraagtekens.
+    Stel dat A gelijk is aan 1 en B gelijk is aan 0.
+    A + B is dan ook gelijk aan 1. Als je dit getal opschrijft met 2 bits krijg je :math:`1_2 = 01_2`. D-1 is dan dus gelijk aan 0. D-0 is gelijk aan 1.
 
-.. figure:: _media/TweeBitOptelTemplate2.jpg    
-    :alt: opteltemplate
-    :width: 400
-    :align: center
+    Vul de onderstaande waarheidstabel verder in:
+    
+    =============== =============== =============== ===============
+    A               B               D-1             D-0      
+    =============== =============== =============== ===============
+    0               0               ?               ?              
+    0               1               ?               ?              
+    1               0               0               1              
+    1               1               ?               ?              
+    =============== =============== =============== ===============
 
-    Waarheidstabellen
+.. admonition:: Opdracht 4
+    :class: tip
 
-**TODO: IPV de tabel linksboven als tabel weer te geven meer focussen op dat het 4 optelsommen zijn, en dan grafische weergeven welke rij je waar neer moet 
-zetten om de 2 waarheidstabellen te krijgen** 
+    We willen voor zowel de nulde als de eerste antwoordbit een logische poort vinden die ze kan uitrekenen aan de hand van A en B.
+    Vul de volgende twee waarheidstabellen in aan de hand van de tabel in opdracht 3:
 
-e. De twee waarheidstabellen die bij de vraagtekens horen zijn als het goed is gelijk aan een van de bovenstaande tabellen van de bestaande poorten! Welke poorten zijn dat?
+    
+    | A = een bit van het eerste getal
+    | B = een bit van het tweede getal
+    | D-0 = de nulde bit van A + B
+    | D-1 = de eerste bit van A + B
 
-Als je weet hoe je de 2 poorten van hierboven moet bouwen, kan je nu dus ook een onderdeeltje bouwen die 2 bits kan optellen! Door dit 
-soort systemen aan elkaar te koppelen op steeds grotere schaal kan je complexe machines maken!
+    Voor de nulde antwoordbit:
+
+    =============== =============== ===============
+    A               B               D-0      
+    =============== =============== ===============
+    0               0               ?              
+    0               1               ?              
+    1               0               1              
+    1               1               ?              
+    =============== =============== ===============
+
+    Voor de eerste antwoordbit:
+
+    =============== =============== ===============
+    A               B               D-1      
+    =============== =============== ===============
+    0               0               ?              
+    0               1               ?              
+    1               0               1              
+    1               1               ?              
+    =============== =============== ===============
+
+    |
+
+    Met welke poort komt de waarheidstabel van de nulde antwoordbit overeen? En met welke poort komt de waarheidstabel van de eerste antwoordbit overeen?
+
+.. admonition:: Opdracht 5
+    :class: tip
+
+    Maak het circuit voor onze machine hieronder:
+
+    | A = een bit van het eerste getal
+    | B = een bit van het tweede getal
+    | D-0 = de nulde bit van A + B
+    | D-1 = de eerste bit van A + B
+
+    .. logic::
+        :mode: Design
+        :showonly: and or xor not
+        :height: 400
+
+        {
+            v: 8,
+            opts: {showOnly: ['in', 'out', 'and', 'or', 'xor', 'not']},
+            components: {
+                in0: {type: 'in', pos: [65, 100], id: 0, name:'A'},
+                in1: {type: 'in', pos: [65, 300], id: 1, name:'B'},
+                out1: {type: 'out', pos: [550, 100], id: 3, name:'D-1'},
+                out0: {type: 'out', pos: [550, 300], id: 2, name:'D-0'},
+
+            }
+        }
+
+    Kijk of je met de input uit rijen van de tabel in opdracht 3 inderdaad ook de output krijgt uit die rij. Krijg je met A = 1 en B = 0 inderdaad D-1 = 0 en D-0 = 1?
+
+We hebben nu met slechts 2 poorten een optelmachine gemaakt! Aangezien we ook al weten hoe we de logische poorten kunnen bouwen als elektrisch onderdeel, kunnen we nu de schakeling ontwerpen die voor ons deze som kan uitrekenen:
+
+**TODO SCHAKELING MAKEN**
+
+Dit is echter nog niet genoeg om twee willekeurige getallen op te tellen. Daarvoor moeten we een versie van deze machine maken die ook nog eens een derde bit meeneemt die de eventuele onthouden 1 voorstelt. We gaan deze machine ontwerpen in 2 delen: Een deel om de nulde en een deel om de eerste antwoordbit te berekenen. 
+
+.. admonition:: Opdracht 6
+    :class: tip
+
+    Laten we eerst kijken naar hoe onze machine zich precies moet gaan gedragen. Vul de volgende waarheidstabel in:
+
+    | A = een bit van het eerste getal
+    | B = een bit van het tweede getal
+    | C = een bit die eventueel onthouden is van een vorige stap
+
+    | D-0 = de nulde bit van A + B + C
+    | D-1 = de eerste bit van A + B + C
+
+    =============== =============== =============== =============== ===============
+    A               B               C               D-1             D-0                 
+    =============== =============== =============== =============== ===============
+    ...             ...             ...             ...             ... 
+    =============== =============== =============== =============== ===============
+
+.. admonition:: Opdracht 7
+    :class: tip
+    
+    Hieronder staan 3 logische schakelingen die D-0 proberen te berekenen. Welke is de juiste?
+
+    | A)
+
+    .. logic::
+        :mode: Design
+        :showonly: and or xor not
+        :height: 400
+
+        {
+            v: 8,
+            components: {
+                in0: {type: 'in', pos: [65, 100], id: 9, name:'A'},
+                in1: {type: 'in', pos: [65, 200], id: 10, name:'B'},
+                in2: {type: 'in', pos: [65, 300], id: 13, name:'C'},
+                out1: {type: 'out', pos: [550, 200], id: 12, name:'D-0'},
+                xor0: {type: 'xor', pos: [226, 150], in: [14, 15], out: 16},
+                xor1: {type: 'xor', pos: [388, 225], in: [17, 18], out: 19},
+            },
+            wires: [[19, 12], [16, 18], [10, 15], [9, 14], [13, 17]]
+        }
+
+    | B)
+
+    .. logic::
+        :mode: Design
+        :showonly: and or xor not
+        :height: 400
+
+        {
+            v: 8,
+            components: {
+                in0: {type: 'in', pos: [65, 100], id: 9, name:'A'},
+                in1: {type: 'in', pos: [65, 200], id: 10, name:'B'},
+                in2: {type: 'in', pos: [65, 300], id: 13, name:'C'},
+                out1: {type: 'out', pos: [550, 200], id: 12, name:'D-0'},
+                xor0: {type: 'or', pos: [226, 150], in: [14, 15], out: 16},
+                xor1: {type: 'or', pos: [388, 225], in: [17, 18], out: 19},
+            },
+            wires: [[19, 12], [16, 18], [10, 15], [9, 14], [13, 17]]
+        }
+    
+    | C)
+
+    .. logic::
+        :mode: Design
+        :showonly: and or xor not
+        :height: 400
+
+        {
+            v: 8,
+            components: {
+                in0: {type: 'in', pos: [65, 100], id: 9, name:'A'},
+                in1: {type: 'in', pos: [65, 200], id: 10, name:'B'},
+                in2: {type: 'in', pos: [65, 300], id: 13, name:'C'},
+                out1: {type: 'out', pos: [550, 200], id: 12, name:'D-0'},
+                xor0: {type: 'and', pos: [226, 150], in: [14, 15], out: 16},
+                xor1: {type: 'not', pos: [388, 225], in: [17, 18], out: 19},
+            },
+            wires: [[19, 12], [16, 18], [10, 15], [9, 14], [13, 17]]
+        }
+
+
 
 
 Modules
@@ -719,7 +930,7 @@ Modules zijn een brede term voor onderdelen
 die een specifieke taak kunnen uitvoeren binnen je stroomnetwerk. 
 Een simpele variant hiervan is een H-brug. Dit wordt gebruikt om de stroomrichting door een draad 
 om te kunnen keren. In het plaatje hieronder zie je een motor M met daaromheen de H-brug. Zoals je ziet kunnen 
-we kiezen aan welke kant de stroom binnenkomt en aan welke kant de stroom weggaat: We kunnen schakelaars s1 en s4 OF schakelaars s2 en s3 tegelijk sluiten 
+we kiezen aan welke kant de stroom binnenkomt en aan welke kant de stroom weggaat: We kunnen schakelaars s1 en s4 OR schakelaars s2 en s3 tegelijk sluiten 
 om de stroomrichting te kiezen. We kunnen de draairichting van een motor hiermee omdraaien! 
 
 .. figure:: _media/H_bridge.png
