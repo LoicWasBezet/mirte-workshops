@@ -75,10 +75,16 @@ logic-editor {
   line-height: normal;
   font-size: 16px;
 }
-logic-editor button {
-  padding: 0;
-  line-height: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+/* For CircuitJS (Falstad) */
+
+.circuitjs-wrap {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #ccc;
+  margin: 1em 0;
+}
+.circuitjs-lockcover {
+  position: absolute; top: 0; left: 0;
+  background: #fff;
+  pointer-events: none;   /* clicks go through */
 }
